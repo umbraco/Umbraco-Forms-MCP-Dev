@@ -58,6 +58,30 @@ have it. When a regenerated spec gains an endpoint or a required response proper
 release that has it (the Management API controllers and models of each `release-17.*` /
 `release-18.*` tag in the Umbraco Forms repo) and add it to the matching table.
 
+## Gitflow
+
+- `dev` - integration branch, all feature branches merge here
+- `main` - release branch, only merged from `dev`
+- Feature branches: `feature/<name>`, `fix/<name>`, `chore/<name>`, `docs/<name>`
+- `v17/dev` / `v17/main` - a second, parallel branch pair with the same relationship as
+  `dev`/`main`, tracking the Umbraco 17 line instead of the current (Umbraco 18) line that
+  `dev`/`main` track. Feature branches: `v17/feature/<name>` (and `v17/fix/`, `v17/chore/`, …).
+  Releases on this line are cut from `v17/dev` into `v17/main`, never from `dev`.
+
+## Release process
+
+Version files for this package: **`package.json`** (the `version` field) and
+**`package-lock.json`** (its root `version` field, plus `packages[""].version` - both must match
+`package.json`'s version). Bump them together, without touching dependencies:
+
+```bash
+npm version <version> --no-git-tag-version
+```
+
+Other occurrences of the previous version aren't the package version and stay as they are: the
+demo site's `Umbraco.Cms`/`Umbraco.Forms` versions, the `@umbraco-cms/mcp-dev` devDependency, and
+the Forms release tables in `api/relax-mid-line-fields.ts`.
+
 ## Commands
 
 ```bash
