@@ -58,6 +58,31 @@ have it. When a regenerated spec gains an endpoint or a required response proper
 release that has it (the Management API controllers and models of each `release-17.*` /
 `release-18.*` tag in the Umbraco Forms repo) and add it to the matching table.
 
+## Releases
+
+Each line releases from its own branches, and merging into a release branch publishes to npm.
+
+| Line | Cut from | PR into | npm dist-tag | How |
+|------|----------|---------|--------------|-----|
+| 18 | `dev` | `main` | `latest` (`beta`, `alpha`, `rc` for prereleases) | `auto-release` label, or by hand |
+| 17 | `v17/dev` | `v17/main` | `lts-17` (`lts-17-beta`, …) | **by hand only** |
+
+- **Trigger (18 only):** an issue titled `release <version>` and labelled `auto-release` runs
+  `auto-release-loop`. It cuts `release/<version>` from `dev`, bumps the version, opens the PR
+  into `main`, and merges `main` back into `dev` afterwards.
+- **Never label a 17.x release `auto-release`.** The loop only knows `dev`/`main`, so it would
+  ship the Umbraco 18 code as 17.x under `latest`. Cut `release/17.x.y` from `v17/dev` and open
+  the PR into `v17/main` yourself; the `CLAUDE.md` on `v17/dev` has the details.
+- **Merges:** release PRs are merged with a merge commit, never squashed, and the release branch
+  is merged back into its integration branch (`main` → `dev`, `v17/main` → `v17/dev`) the same way.
+- **Publishing:** the Azure pipeline (`build/azure-pipelines.yml`) publishes `main` to npm;
+  `.github/workflows/release-tag.yml` then tags `v<version>` and creates the GitHub Release. Agents
+  don't tag or publish by hand.
+- **Version numbers:** `<major>.<minor>` matches the Umbraco Forms release the build was tested
+  against (18.3.0 was built and tested on Forms 18.3.0). Changes between Forms releases ship as
+  **patches** (18.3.1, 18.3.2, …), including new features. Bump the minor only for a new Forms
+  minor.
+
 ## Commands
 
 ```bash
