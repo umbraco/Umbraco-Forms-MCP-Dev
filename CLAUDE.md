@@ -77,28 +77,16 @@ skip the server's output-schema validation.
 Forms 17.0.0 can't be installed on a fresh SQL Server database (its `V17_0_0` prevalue migration
 fails on `ntext`; fixed in 17.0.1), so 17.0.1 is the oldest release to test against.
 
-## Releases
+## Releasing: version-bearing files
 
-This line releases from `v17/main`, and merging into it publishes to npm under `lts-17`.
+A release bumps the version in exactly these files. Bump both, and nothing else:
 
-| Line | Cut from | PR into | npm dist-tag | How |
-|------|----------|---------|--------------|-----|
-| 18 | `dev` | `main` | `latest` (`beta`, `alpha`, `rc` for prereleases) | `auto-release` label, or by hand |
-| **17 (this line)** | **`v17/dev`** | **`v17/main`** | **`lts-17` (`lts-17-beta`, …)** | **by hand only** |
+- `package.json`: `version`
+- `package-lock.json`: `version` and `packages[""].version`
 
-- **Never label a 17.x release `auto-release`.** `auto-release-loop` only knows `dev`/`main`, so it
-  would ship the Umbraco 18 code as 17.x under `latest`.
-- **By hand:** cut `release/17.x.y` from `v17/dev`, bump `package.json` (and the lockfile), and open
-  the PR into `v17/main`. A person merges it, because the merge publishes.
-- **Merges:** release PRs are merged with a merge commit, never squashed, and `v17/main` is merged
-  back into `v17/dev` the same way afterwards.
-- **Publishing:** the Azure pipeline (`build/azure-pipelines.yml`) publishes `v17/main` under the
-  `lts-17*` dist-tags; `.github/workflows/release-tag.yml` then tags `v<version>` and creates the
-  GitHub Release, never marked latest. Agents don't tag or publish by hand.
-- **Version numbers:** `<major>.<minor>` matches the Umbraco Forms release the build was tested
-  against (17.7.0 was built and tested on Forms 17.7.0). Changes between Forms releases ship as
-  **patches** (17.7.1, 17.7.2, …), including new features. Bump the minor only for a new Forms
-  minor.
+Other occurrences of the previous version aren't the package version and stay as they are: the
+demo site's `Umbraco.Cms`/`Umbraco.Forms` versions, the `@umbraco-cms/mcp-dev` devDependency, and
+the Forms release tables in `api/relax-mid-line-fields.ts`.
 
 ## Commands
 
