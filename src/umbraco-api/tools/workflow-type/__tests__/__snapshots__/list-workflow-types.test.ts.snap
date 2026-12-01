@@ -40,7 +40,7 @@ exports[`list-workflow-types should list registered workflow types 1`] = `
               "Approve Record|#formProviderWorkflows_changeRecordStateActionApproveRecord",
               "Reject Record|#formProviderWorkflows_changeRecordStateActionRejectRecord",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
         ],
         "unique": "4c40a092-0cb5-481d-96a7-a02d8e7cdb2f",
@@ -81,7 +81,7 @@ exports[`list-workflow-types should list registered workflow types 1`] = `
               "PUT",
               "DELETE",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
           {
             "alias": "XsltFile",
@@ -117,7 +117,7 @@ exports[`list-workflow-types should list registered workflow types 1`] = `
               "Caption",
               "Alias",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
           {
             "alias": "Username",
@@ -515,7 +515,7 @@ exports[`list-workflow-types should list registered workflow types 1`] = `
               "PUT",
               "DELETE",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
           {
             "alias": "StandardFields",
@@ -551,7 +551,7 @@ exports[`list-workflow-types should list registered workflow types 1`] = `
               "Caption",
               "Alias",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
           {
             "alias": "Username",

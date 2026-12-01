@@ -27,14 +27,6 @@ exports[`list-picker-document-types should list picker document types 1`] = `
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
-        "value": "Category",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "Category List",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
         "value": "Contact",
       },
       {

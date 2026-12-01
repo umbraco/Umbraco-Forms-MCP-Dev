@@ -67,7 +67,7 @@ exports[`get-form-referenced-descendants should return an empty referenced-desce
       },
     ],
     "nextCursor": "eyJzIjoyMCwidCI6MjB9",
-    "total": 35,
+    "total": 36,
   },
 }
 `;
