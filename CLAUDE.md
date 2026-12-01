@@ -355,8 +355,8 @@ The Cloudflare Worker entry point for hosted deployment. Key configuration:
 - `.dev.vars` — local secrets including `UMBRACO_SERVER_URL` for self-signed cert workaround
 - Umbraco needs the Worker registered as an authorization_code OpenIdDict client via a C# Composer (backoffice UI only supports client_credentials)
 - Local OAuth client ID: `umbraco-back-office-hosted-mcp` (via `demo-site/McpOAuthComposer.cs`) — must match `UMBRACO_OAUTH_CLIENT_ID` in `.dev.vars`
-- Umbraco Cloud OAuth client ID: `umbraco-forms-developer-mcp-hosted` (`siteRouting` in `worker.ts`; the
-  `Umbraco.Mcp.HostedAuth` package's `umbraco-{product}-{variant}-mcp-hosted` convention). Every
+- Umbraco Cloud OAuth client ID: `umbraco-forms-mcp-hosted` (`siteRouting` in `worker.ts`; the
+  `Umbraco.Mcp.HostedAuth` package's single-MCP `umbraco-{product}-mcp-hosted` convention). Every
   Cloud project the Worker serves must register it.
 
 ### CMS chaining
