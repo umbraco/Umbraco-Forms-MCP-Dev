@@ -29,8 +29,13 @@ import { withFormsFeature } from "../../shared/forms-version.js";
 
 type ApiClient = ReturnType<typeof getUmbracoFormsManagementAPI>;
 
+// The server reports the hourly breakdown for one form only (without a formId
+// it fails with a 500: "FormId is required for query").
 const inputSchema = {
   ...analyticsCommonInputShape,
+  formId: z
+    .uuid()
+    .describe("The form to report on, by its id. Required: the server reports this for one form at a time."),
   metrics: z
     .array(z.enum(METRIC_VALUES))
     .default(["entries"])
@@ -52,8 +57,8 @@ const outputSchema = analyticsQueryResultSchema;
 const QueryAnalyticsSubmissionsHourlyTool = {
   name: "query-analytics-submissions-hourly",
   description:
-    "Gets form submission volume broken down by hour of day (0-23) over a date range, to reveal " +
-    "which hours are busiest. Read-only: this only queries existing submission data, it does not " +
+    "Gets one form's submission volume broken down by hour of day (0-23) over a date range, to " +
+    "reveal which hours are busiest. Requires the form's id. Read-only: this only queries existing submission data, it does not " +
     "create or change anything. Use this for 'what time of day do people submit' questions; use " +
     "query-analytics-submissions instead for a per-calendar-day time series.",
   inputSchema,

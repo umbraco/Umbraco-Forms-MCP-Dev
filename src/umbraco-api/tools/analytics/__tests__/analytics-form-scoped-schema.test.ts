@@ -1,5 +1,6 @@
 /**
- * Input-schema checks for the two origins tools. No Umbraco needed.
+ * Input-schema checks for the analytics tools that report on one form. No
+ * Umbraco needed.
  *
  * Both /analytics/origins and /analytics/origins-overview need a formId (the
  * first throws a 500 without one, the second answers "A form identifier is
@@ -11,6 +12,8 @@
 import { z } from "zod";
 import queryAnalyticsOriginsTool from "../post/query-analytics-origins.js";
 import queryAnalyticsOriginsOverviewTool from "../post/query-analytics-origins-overview.js";
+import queryAnalyticsWorkflowsTool from "../post/query-analytics-workflows.js";
+import queryAnalyticsSubmissionsHourlyTool from "../post/query-analytics-submissions-hourly.js";
 
 const FORM_ID = "3f2b8c1e-9a4d-4e7b-8c6a-1d2e3f4a5b6c";
 const origins = z.object(queryAnalyticsOriginsTool.inputSchema);
@@ -52,4 +55,18 @@ describe("query-analytics-origins-overview input", () => {
     expect(overview.safeParse({ formId: FORM_ID, metrics: ["sources"] }).success).toBe(false);
     expect(overview.safeParse({ formId: FORM_ID, metrics: ["entries", "uniqueMembers"] }).success).toBe(true);
   });
+});
+
+// The workflows and hourly queries are also per form: without a formId the
+// server answers "A form identifier is required for the workflows overview."
+// and a 500 ("FormId is required for query") respectively.
+describe("query-analytics-workflows and query-analytics-submissions-hourly input", () => {
+  for (const tool of [queryAnalyticsWorkflowsTool, queryAnalyticsSubmissionsHourlyTool]) {
+    const schema = z.object(tool.inputSchema);
+
+    it(`${tool.name} should require a formId`, () => {
+      expect(schema.safeParse({}).success).toBe(false);
+      expect(schema.safeParse({ formId: FORM_ID }).success).toBe(true);
+    });
+  }
 });
