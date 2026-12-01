@@ -27,7 +27,6 @@ export const Metric = {
   workflowErrors: 'workflowErrors',
   workflowCount: 'workflowCount',
   storeRecords: 'storeRecords',
-  retentionDays: 'retentionDays',
   isMultiPage: 'isMultiPage',
   sources: 'sources',
   pageId: 'pageId',
@@ -38,6 +37,9 @@ export const Metric = {
   failures: 'failures',
   success: 'success',
   uniqueMembers: 'uniqueMembers',
+  retentionDaysSubmitted: 'retentionDaysSubmitted',
+  retentionDaysApproved: 'retentionDaysApproved',
+  retentionDaysRejected: 'retentionDaysRejected',
 } as const;
 
 export type Dimension = typeof Dimension[keyof typeof Dimension];
@@ -54,6 +56,8 @@ export const Dimension = {
   workflowName: 'workflowName',
   date: 'date',
   hour: 'hour',
+  week: 'week',
+  month: 'month',
 } as const;
 
 export type Column = typeof Column[keyof typeof Column];
@@ -67,7 +71,6 @@ export const Column = {
   formId: 'formId',
   formName: 'formName',
   storeRecords: 'storeRecords',
-  retentionDays: 'retentionDays',
   isMultiPage: 'isMultiPage',
   sources: 'sources',
   pageId: 'pageId',
@@ -81,6 +84,11 @@ export const Column = {
   date: 'date',
   hour: 'hour',
   uniqueMembers: 'uniqueMembers',
+  week: 'week',
+  month: 'month',
+  retentionDaysSubmitted: 'retentionDaysSubmitted',
+  retentionDaysApproved: 'retentionDaysApproved',
+  retentionDaysRejected: 'retentionDaysRejected',
 } as const;
 
 export interface AnalyticsQueryGet {
@@ -92,6 +100,10 @@ export interface AnalyticsQueryGet {
   startDate: string | null;
   /** @nullable */
   endDate: string | null;
+  /** @nullable */
+  compareStartDate?: string | null;
+  /** @nullable */
+  compareEndDate?: string | null;
   /** @nullable */
   timeZone?: string | null;
   metrics: Metric[];
@@ -112,7 +124,11 @@ export interface AnalyticsQueryResult {
   totalPages: number;
   fromRow: number;
   toRow: number;
+  /** @deprecated */
   uniqueMembers: number;
+  /** @nullable */
+  totals?: unknown[] | null;
+  compare?: null | AnalyticsQueryResult;
 }
 
 export interface ReferenceByIdModel {
@@ -231,8 +247,7 @@ export interface Setting {
 export interface DataSourceTypeWithSettings {
   id: string;
   unique: string;
-  /** @nullable */
-  entityType: string | null;
+  entityType: string;
   alias: string;
   name: string;
   description: string;
@@ -600,8 +615,7 @@ export type FieldPreValueSourceSettings = {[key: string]: string};
 export interface FieldPreValueSource {
   id: string;
   unique: string;
-  /** @nullable */
-  entityType: string | null;
+  entityType: string;
   name: string;
   created: string;
   /** @nullable */
@@ -649,8 +663,7 @@ export const RenderInputType = {
 export interface FieldTypeWithSettings {
   id: string;
   unique: string;
-  /** @nullable */
-  entityType: string | null;
+  entityType: string;
   alias: string;
   name: string;
   icon: string;
@@ -706,8 +719,7 @@ export type FormDataSourceSettings = {[key: string]: string};
 export interface FormDataSource {
   id: string;
   unique: string;
-  /** @nullable */
-  entityType: string | null;
+  entityType: string;
   name: string;
   created: string;
   /** @nullable */
@@ -836,8 +848,7 @@ export interface FormDesign {
   unique: string;
   /** @nullable */
   parentUnique?: string | null;
-  /** @nullable */
-  entityType: string | null;
+  entityType: string;
   fieldIndicationType: FormFieldIndication;
   indicator: string;
   showValidationSummary: boolean;
@@ -927,8 +938,7 @@ export interface FormSecurityForGroup {
   key: string;
   name: string;
   unique: string;
-  /** @nullable */
-  entityType: string | null;
+  entityType: string;
   userGroupSecurity: UserGroupSecurity;
   startFolderIds: string[];
   formsSecurity: UserGroupFormSecurity[];
@@ -962,8 +972,7 @@ export interface FormSecurityForUser {
   key: string;
   name: string;
   unique: string;
-  /** @nullable */
-  entityType: string | null;
+  entityType: string;
   userSecurity: UserSecurity;
   startFolderIds: string[];
   hasRootAccess: boolean;
@@ -992,10 +1001,8 @@ export const FormState = {
 
 export interface FormTemplateBase {
   alias: string;
-  /** @nullable */
-  unique: string | null;
-  /** @nullable */
-  entityType: string | null;
+  unique: string;
+  entityType: string;
   name: string;
   description: string;
 }
@@ -1170,8 +1177,6 @@ export interface MediaVariantResponseModel {
   updateDate: string;
   /** @nullable */
   culture?: string | null;
-  /** @nullable */
-  segment?: string | null;
   name: string;
 }
 
@@ -1333,8 +1338,7 @@ export interface PreValue {
 export interface PreValueSourceTypeWithSettings {
   id: string;
   unique: string;
-  /** @nullable */
-  entityType: string | null;
+  entityType: string;
   alias: string;
   name: string;
   description: string;
@@ -1458,8 +1462,7 @@ export interface ValidationPattern {
 export interface WorkflowTypeWithSettings {
   id: string;
   unique: string;
-  /** @nullable */
-  entityType: string | null;
+  entityType: string;
   alias: string;
   name: string;
   description: string;

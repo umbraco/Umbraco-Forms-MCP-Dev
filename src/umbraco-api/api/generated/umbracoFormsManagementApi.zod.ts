@@ -21,10 +21,12 @@ export const postAnalyticsOriginsBody = zod.object({
   "filter": zod.string().nullish(),
   "startDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
   "endDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
+  "compareStartDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
+  "compareEndDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "timeZone": zod.string().nullish(),
-  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers'])),
-  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour'])),
-  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])]).optional(),
+  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
+  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour', 'week', 'month'])),
+  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])]).optional(),
   "ascending": zod.boolean(),
   "page": zod.int(),
   "pageSize": zod.int(),
@@ -32,7 +34,7 @@ export const postAnalyticsOriginsBody = zod.object({
 })
 
 export const postAnalyticsOriginsResponse = zod.object({
-  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])),
+  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
   "currentPage": zod.int(),
   "rows": zod.array(zod.array(zod.unknown())),
   "rowsPerPage": zod.int(),
@@ -40,7 +42,9 @@ export const postAnalyticsOriginsResponse = zod.object({
   "totalPages": zod.int(),
   "fromRow": zod.int(),
   "toRow": zod.int(),
-  "uniqueMembers": zod.int()
+  "uniqueMembers": zod.int(),
+  "totals": zod.array(zod.unknown()).nullish(),
+  "compare": zod.union([zod.null(),zod.unknown()]).optional()
 })
 
 
@@ -49,10 +53,12 @@ export const postAnalyticsOriginsOverviewBody = zod.object({
   "filter": zod.string().nullish(),
   "startDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
   "endDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
+  "compareStartDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
+  "compareEndDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "timeZone": zod.string().nullish(),
-  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers'])),
-  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour'])),
-  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])]).optional(),
+  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
+  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour', 'week', 'month'])),
+  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])]).optional(),
   "ascending": zod.boolean(),
   "page": zod.int(),
   "pageSize": zod.int(),
@@ -60,7 +66,7 @@ export const postAnalyticsOriginsOverviewBody = zod.object({
 })
 
 export const postAnalyticsOriginsOverviewResponse = zod.object({
-  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])),
+  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
   "currentPage": zod.int(),
   "rows": zod.array(zod.array(zod.unknown())),
   "rowsPerPage": zod.int(),
@@ -68,7 +74,9 @@ export const postAnalyticsOriginsOverviewResponse = zod.object({
   "totalPages": zod.int(),
   "fromRow": zod.int(),
   "toRow": zod.int(),
-  "uniqueMembers": zod.int()
+  "uniqueMembers": zod.int(),
+  "totals": zod.array(zod.unknown()).nullish(),
+  "compare": zod.union([zod.null(),zod.unknown()]).optional()
 })
 
 
@@ -77,10 +85,12 @@ export const postAnalyticsOverviewBody = zod.object({
   "filter": zod.string().nullish(),
   "startDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
   "endDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
+  "compareStartDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
+  "compareEndDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "timeZone": zod.string().nullish(),
-  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers'])),
-  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour'])),
-  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])]).optional(),
+  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
+  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour', 'week', 'month'])),
+  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])]).optional(),
   "ascending": zod.boolean(),
   "page": zod.int(),
   "pageSize": zod.int(),
@@ -88,7 +98,7 @@ export const postAnalyticsOverviewBody = zod.object({
 })
 
 export const postAnalyticsOverviewResponse = zod.object({
-  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])),
+  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
   "currentPage": zod.int(),
   "rows": zod.array(zod.array(zod.unknown())),
   "rowsPerPage": zod.int(),
@@ -96,7 +106,9 @@ export const postAnalyticsOverviewResponse = zod.object({
   "totalPages": zod.int(),
   "fromRow": zod.int(),
   "toRow": zod.int(),
-  "uniqueMembers": zod.int()
+  "uniqueMembers": zod.int(),
+  "totals": zod.array(zod.unknown()).nullish(),
+  "compare": zod.union([zod.null(),zod.unknown()]).optional()
 })
 
 
@@ -105,10 +117,12 @@ export const postAnalyticsSubmissionsBody = zod.object({
   "filter": zod.string().nullish(),
   "startDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
   "endDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
+  "compareStartDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
+  "compareEndDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "timeZone": zod.string().nullish(),
-  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers'])),
-  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour'])),
-  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])]).optional(),
+  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
+  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour', 'week', 'month'])),
+  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])]).optional(),
   "ascending": zod.boolean(),
   "page": zod.int(),
   "pageSize": zod.int(),
@@ -116,7 +130,7 @@ export const postAnalyticsSubmissionsBody = zod.object({
 })
 
 export const postAnalyticsSubmissionsResponse = zod.object({
-  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])),
+  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
   "currentPage": zod.int(),
   "rows": zod.array(zod.array(zod.unknown())),
   "rowsPerPage": zod.int(),
@@ -124,7 +138,9 @@ export const postAnalyticsSubmissionsResponse = zod.object({
   "totalPages": zod.int(),
   "fromRow": zod.int(),
   "toRow": zod.int(),
-  "uniqueMembers": zod.int()
+  "uniqueMembers": zod.int(),
+  "totals": zod.array(zod.unknown()).nullish(),
+  "compare": zod.union([zod.null(),zod.unknown()]).optional()
 })
 
 
@@ -133,10 +149,12 @@ export const postAnalyticsSubmissionsHourlyBody = zod.object({
   "filter": zod.string().nullish(),
   "startDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
   "endDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
+  "compareStartDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
+  "compareEndDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "timeZone": zod.string().nullish(),
-  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers'])),
-  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour'])),
-  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])]).optional(),
+  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
+  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour', 'week', 'month'])),
+  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])]).optional(),
   "ascending": zod.boolean(),
   "page": zod.int(),
   "pageSize": zod.int(),
@@ -144,7 +162,7 @@ export const postAnalyticsSubmissionsHourlyBody = zod.object({
 })
 
 export const postAnalyticsSubmissionsHourlyResponse = zod.object({
-  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])),
+  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
   "currentPage": zod.int(),
   "rows": zod.array(zod.array(zod.unknown())),
   "rowsPerPage": zod.int(),
@@ -152,7 +170,9 @@ export const postAnalyticsSubmissionsHourlyResponse = zod.object({
   "totalPages": zod.int(),
   "fromRow": zod.int(),
   "toRow": zod.int(),
-  "uniqueMembers": zod.int()
+  "uniqueMembers": zod.int(),
+  "totals": zod.array(zod.unknown()).nullish(),
+  "compare": zod.union([zod.null(),zod.unknown()]).optional()
 })
 
 
@@ -161,10 +181,12 @@ export const postAnalyticsWorkflowsBody = zod.object({
   "filter": zod.string().nullish(),
   "startDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
   "endDate": zod.iso.datetime({"local":true,"offset":true}).nullable(),
+  "compareStartDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
+  "compareEndDate": zod.iso.datetime({"local":true,"offset":true}).nullish(),
   "timeZone": zod.string().nullish(),
-  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers'])),
-  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour'])),
-  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])]).optional(),
+  "metrics": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'uniqueMembers', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
+  "dimensions": zod.array(zod.enum(['UNDEFINED', 'formId', 'formName', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'date', 'hour', 'week', 'month'])),
+  "sort": zod.union([zod.null(),zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])]).optional(),
   "ascending": zod.boolean(),
   "page": zod.int(),
   "pageSize": zod.int(),
@@ -172,7 +194,7 @@ export const postAnalyticsWorkflowsBody = zod.object({
 })
 
 export const postAnalyticsWorkflowsResponse = zod.object({
-  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'retentionDays', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers'])),
+  "columns": zod.array(zod.enum(['UNDEFINED', 'entries', 'workflowErrors', 'workflowCount', 'formId', 'formName', 'storeRecords', 'isMultiPage', 'sources', 'pageId', 'pageName', 'pageUrl', 'workflowId', 'workflowName', 'triggered', 'failures', 'success', 'date', 'hour', 'uniqueMembers', 'week', 'month', 'retentionDaysSubmitted', 'retentionDaysApproved', 'retentionDaysRejected'])),
   "currentPage": zod.int(),
   "rows": zod.array(zod.array(zod.unknown())),
   "rowsPerPage": zod.int(),
@@ -180,7 +202,9 @@ export const postAnalyticsWorkflowsResponse = zod.object({
   "totalPages": zod.int(),
   "fromRow": zod.int(),
   "toRow": zod.int(),
-  "uniqueMembers": zod.int()
+  "uniqueMembers": zod.int(),
+  "totals": zod.array(zod.unknown()).nullish(),
+  "compare": zod.union([zod.null(),zod.unknown()]).optional()
 })
 
 
@@ -202,7 +226,7 @@ export const getConfigResponse = zod.object({
 export const postDataSourceBody = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "createdBy": zod.int().nullish(),
@@ -231,7 +255,7 @@ export const getDataSourceResponse = zod.object({
   "items": zod.array(zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "createdBy": zod.int().nullish(),
@@ -260,7 +284,7 @@ export const getDataSourceByIdParams = zod.object({
 export const getDataSourceByIdResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "createdBy": zod.int().nullish(),
@@ -281,7 +305,7 @@ export const putDataSourceByIdParams = zod.object({
 export const putDataSourceByIdBody = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "createdBy": zod.int().nullish(),
@@ -300,7 +324,7 @@ export const putDataSourceByIdResponse = zod.unknown()
 export const getDataSourceScaffoldResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "createdBy": zod.int().nullish(),
@@ -407,7 +431,7 @@ export const getTreeDataSourceRootResponse = zod.object({
 export const getDataSourceTypeResponseItem = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "alias": zod.string(),
   "name": zod.string(),
   "description": zod.string(),
@@ -434,7 +458,7 @@ export const getDataSourceTypeByIdParams = zod.object({
 export const getDataSourceTypeByIdResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "alias": zod.string(),
   "name": zod.string(),
   "description": zod.string(),
@@ -536,7 +560,7 @@ export const getExportTypesResponse = zod.array(getExportTypesResponseItem)
 export const getFieldTypeResponseItem = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "alias": zod.string(),
   "name": zod.string(),
   "icon": zod.string(),
@@ -576,7 +600,7 @@ export const getFieldTypeByIdParams = zod.object({
 export const getFieldTypeByIdResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "alias": zod.string(),
   "name": zod.string(),
   "icon": zod.string(),
@@ -909,7 +933,7 @@ export const postFormBody = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
   "parentUnique": zod.guid().nullish(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "fieldIndicationType": zod.enum(['NoIndicator', 'MarkMandatoryFields', 'MarkOptionalFields']),
   "indicator": zod.string(),
   "showValidationSummary": zod.boolean(),
@@ -1203,7 +1227,7 @@ export const getFormByIdResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
   "parentUnique": zod.guid().nullish(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "fieldIndicationType": zod.enum(['NoIndicator', 'MarkMandatoryFields', 'MarkOptionalFields']),
   "indicator": zod.string(),
   "showValidationSummary": zod.boolean(),
@@ -1444,7 +1468,7 @@ export const putFormByIdBody = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
   "parentUnique": zod.guid().nullish(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "fieldIndicationType": zod.enum(['NoIndicator', 'MarkMandatoryFields', 'MarkOptionalFields']),
   "indicator": zod.string(),
   "showValidationSummary": zod.boolean(),
@@ -2027,7 +2051,7 @@ export const getFormScaffoldResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
   "parentUnique": zod.guid().nullish(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "fieldIndicationType": zod.enum(['NoIndicator', 'MarkMandatoryFields', 'MarkOptionalFields']),
   "indicator": zod.string(),
   "showValidationSummary": zod.boolean(),
@@ -2268,7 +2292,7 @@ export const getFormScaffoldByTemplateResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
   "parentUnique": zod.guid().nullish(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "fieldIndicationType": zod.enum(['NoIndicator', 'MarkMandatoryFields', 'MarkOptionalFields']),
   "indicator": zod.string(),
   "showValidationSummary": zod.boolean(),
@@ -2481,8 +2505,8 @@ export const getTreeFormRootResponse = zod.object({
 
 export const getFormTemplateResponseItem = zod.object({
   "alias": zod.string(),
-  "unique": zod.string().nullable(),
-  "entityType": zod.string().nullable(),
+  "unique": zod.string(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "description": zod.string()
 })
@@ -2525,7 +2549,6 @@ export const getMediaByPathResponse = zod.object({
   "createDate": zod.iso.datetime({"local":true,"offset":true}),
   "updateDate": zod.iso.datetime({"local":true,"offset":true}),
   "culture": zod.string().nullish(),
-  "segment": zod.string().nullish(),
   "name": zod.string()
 }))
 })
@@ -2604,7 +2627,7 @@ export const postPrevalueSourceBodyCachePrevaluesForRegExp = new RegExp('^-?(\\d
 export const postPrevalueSourceBody = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "createdBy": zod.int().nullish(),
@@ -2636,7 +2659,7 @@ export const getPrevalueSourceResponse = zod.object({
   "items": zod.array(zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "createdBy": zod.int().nullish(),
@@ -2668,7 +2691,7 @@ export const getPrevalueSourceByIdResponseCachePrevaluesForRegExp = new RegExp('
 export const getPrevalueSourceByIdResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "createdBy": zod.int().nullish(),
@@ -2692,7 +2715,7 @@ export const putPrevalueSourceByIdBodyCachePrevaluesForRegExp = new RegExp('^-?(
 export const putPrevalueSourceByIdBody = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "createdBy": zod.int().nullish(),
@@ -2740,7 +2763,7 @@ export const getPrevalueSourceScaffoldResponseCachePrevaluesForRegExp = new RegE
 export const getPrevalueSourceScaffoldResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "createdBy": zod.int().nullish(),
@@ -2797,7 +2820,7 @@ export const getTreePrevalueSourceRootResponse = zod.object({
 export const getPrevalueSourceTypeResponseItem = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "alias": zod.string(),
   "name": zod.string(),
   "description": zod.string(),
@@ -2824,7 +2847,7 @@ export const getPrevalueSourceTypeByIdParams = zod.object({
 export const getPrevalueSourceTypeByIdResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "alias": zod.string(),
   "name": zod.string(),
   "description": zod.string(),
@@ -3106,7 +3129,7 @@ export const postSecurityUserGroupByIdFormSecurityBody = zod.object({
   "key": zod.guid(),
   "name": zod.string(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "userGroupSecurity": zod.object({
   "userGroupId": zod.int(),
   "manageDataSources": zod.boolean(),
@@ -3150,7 +3173,7 @@ export const getSecurityUserGroupByIdFormSecurityResponse = zod.object({
   "key": zod.guid(),
   "name": zod.string(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "userGroupSecurity": zod.object({
   "userGroupId": zod.int(),
   "manageDataSources": zod.boolean(),
@@ -3185,7 +3208,7 @@ export const putSecurityUserGroupByIdFormSecurityBody = zod.object({
   "key": zod.guid(),
   "name": zod.string(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "userGroupSecurity": zod.object({
   "userGroupId": zod.int(),
   "manageDataSources": zod.boolean(),
@@ -3222,7 +3245,7 @@ export const postSecurityUserByIdFormSecurityBody = zod.object({
   "key": zod.guid(),
   "name": zod.string(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "userSecurity": zod.object({
   "user": zod.string(),
   "manageDataSources": zod.boolean(),
@@ -3271,7 +3294,7 @@ export const getSecurityUserByIdFormSecurityResponse = zod.object({
   "key": zod.guid(),
   "name": zod.string(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "userSecurity": zod.object({
   "user": zod.string(),
   "manageDataSources": zod.boolean(),
@@ -3307,7 +3330,7 @@ export const putSecurityUserByIdFormSecurityBody = zod.object({
   "key": zod.guid(),
   "name": zod.string(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "userSecurity": zod.object({
   "user": zod.string(),
   "manageDataSources": zod.boolean(),
@@ -3345,7 +3368,7 @@ export const getSecurityUserCurrentFormSecurityResponse = zod.object({
   "key": zod.guid(),
   "name": zod.string(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "userSecurity": zod.object({
   "user": zod.string(),
   "manageDataSources": zod.boolean(),
@@ -3487,7 +3510,7 @@ export const deleteRecycleBinEmptyResponse = zod.object({
 export const getWorkflowTypeResponseItem = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "alias": zod.string(),
   "name": zod.string(),
   "description": zod.string(),
@@ -3517,7 +3540,7 @@ export const getWorkflowTypeByIdParams = zod.object({
 export const getWorkflowTypeByIdResponse = zod.object({
   "id": zod.guid(),
   "unique": zod.guid(),
-  "entityType": zod.string().nullable(),
+  "entityType": zod.string(),
   "alias": zod.string(),
   "name": zod.string(),
   "description": zod.string(),
