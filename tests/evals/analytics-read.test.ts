@@ -24,7 +24,7 @@ describe("Analytics Read Operations", () => {
   it(
     "should retrieve the Umbraco Forms analytics overview",
     runScenarioTest({
-      prompt: `Get the Umbraco Forms analytics overview (a per-form summary of entries, workflow counts/errors, and storage/retention settings). You do not need to pass any extra parameters — the defaults give a sensible per-form summary across all history.
+      prompt: `Get the Umbraco Forms analytics overview (a per-form summary of entries, workflow counts/errors, and storage/retention settings). You do not need to pass any extra parameters — the defaults give a sensible per-form summary of the last three years.
 
 Then say "ANALYTICS OVERVIEW RETRIEVED" followed by a brief summary of what you found (for example how many columns and rows were returned, and whether there was any submission data — it's fine if there is none).`,
       tools: ["query-analytics-overview"],
