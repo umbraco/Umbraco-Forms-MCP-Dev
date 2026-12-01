@@ -18,27 +18,34 @@ import {
   analyticsQueryResultSchema,
   buildAnalyticsQueryPayload,
   COLUMN_VALUES,
-  DIMENSION_VALUES,
-  DIMENSIONS_SUMMARY,
-  METRIC_VALUES,
-  METRICS_SUMMARY,
   withMappedAnalyticsRows,
 } from "../shared/analytics-query.js";
 import { withFormsFeature } from "../../shared/forms-version.js";
 
 type ApiClient = ReturnType<typeof getUmbracoFormsManagementAPI>;
 
+// The origins overview is one form's totals per page: the server requires a
+// formId ("A form identifier is required for the origins overview."), groups
+// only by the page dimensions and supports only these metrics.
+const OVERVIEW_METRICS = ["entries", "uniqueMembers", "pageId", "pageName"] as const;
+const OVERVIEW_DIMENSIONS = ["pageId", "pageName", "pageUrl"] as const;
+
 const inputSchema = {
   ...analyticsCommonInputShape,
+  formId: z
+    .uuid()
+    .describe("The form to report on, by its id. Required: origins are reported for one form at a time."),
   metrics: z
-    .array(z.enum(METRIC_VALUES))
-    .default(["entries", "sources"])
-    .describe(`Metrics to include as columns. Available: ${METRICS_SUMMARY}.`),
-  dimensions: z
-    .array(z.enum(DIMENSION_VALUES))
-    .default(["formId", "formName"])
+    .array(z.enum(OVERVIEW_METRICS))
+    .default(["entries"])
     .describe(
-      `Dimensions to group rows by (one row per unique combination). Available: ${DIMENSIONS_SUMMARY}. Defaults to one summary row per form.`,
+      "Metrics to include as columns: entries (submission count), uniqueMembers, pageId, pageName. Defaults to entries.",
+    ),
+  dimensions: z
+    .array(z.enum(OVERVIEW_DIMENSIONS))
+    .default(["pageId", "pageName", "pageUrl"])
+    .describe(
+      "Dimensions to group rows by (one row per unique combination): pageId, pageName, pageUrl. Defaults to one row per page the form was submitted from.",
     ),
   sort: z
     .enum(COLUMN_VALUES)
@@ -51,11 +58,11 @@ const outputSchema = analyticsQueryResultSchema;
 const QueryAnalyticsOriginsOverviewTool = {
   name: "query-analytics-origins-overview",
   description:
-    "Gets a condensed summary of where form submissions originated from — a rollup of source " +
-    "pages/URLs per form, rather than the full per-page breakdown. Read-only: this only queries " +
-    "existing submission data, it does not create or change anything. Use this for a quick summary " +
-    "of origin diversity; use query-analytics-origins instead when you need the full per-page/URL " +
-    "detail.",
+    "Gets a summary of where one form's submissions originated from — one row per page/URL the " +
+    "form was submitted from, with its total entries over the date range. Requires the form's id. " +
+    "Read-only: this only queries existing submission data, it does not create or change anything. " +
+    "Use query-analytics-origins instead for the same origins as a series over days, weeks or " +
+    "months.",
   inputSchema,
   outputSchema,
   slices: ["read"],
