@@ -179,9 +179,9 @@ export interface BackOfficeConfig {
   maxNumberOfColumnsInFormGroup: number;
   manageSecurityWithUserGroups: boolean;
   scheduledRecordDeletionEnabled: boolean;
-  defaultDaysToRetainSubmittedRecordsFor?: number;
-  defaultDaysToRetainApprovedRecordsFor?: number;
-  defaultDaysToRetainRejectedRecordsFor?: number;
+  defaultDaysToRetainSubmittedRecordsFor: number;
+  defaultDaysToRetainApprovedRecordsFor: number;
+  defaultDaysToRetainRejectedRecordsFor: number;
   mandatoryFieldsetLegends: boolean;
   disallowedFileUploadExtensions: string;
   allowedFileUploadExtensions: string;
@@ -467,7 +467,7 @@ export interface EntrySearchResult {
   updated: string;
   uniqueId: string;
   fields: FieldData[];
-  additionalData?: AdditionalDataItem[];
+  additionalData: AdditionalDataItem[];
   member?: null | MemberData;
   umbracoPage?: null | UmbracoPageDetail;
   culture: string;
@@ -483,7 +483,7 @@ export interface EntrySearchResultSchema {
   id: string;
   containsSensitiveData: boolean;
   showOnListingScreen: boolean;
-  isDateField?: boolean;
+  isDateField: boolean;
 }
 
 export interface EntrySearchResultCollection {
@@ -607,7 +607,7 @@ export interface Field {
   allowMultipleFileUploads: boolean;
   /** @nullable */
   mappedMemberPropertyAlias?: string | null;
-  memberPrefillMode?: MemberFieldPrefillMode;
+  memberPrefillMode: MemberFieldPrefillMode;
 }
 
 export type FieldPreValueSourceSettings = {[key: string]: string};
@@ -704,11 +704,11 @@ export interface Folder {
   created: string;
   /** @nullable */
   parentId?: string | null;
-  trashed?: boolean;
+  trashed: boolean;
 }
 
 export interface FolderItemResponseModel {
-  isTrashed?: boolean;
+  isTrashed: boolean;
   name: string;
   id: string;
   flags: FlagModel[];
@@ -886,7 +886,7 @@ export interface FormDesign {
   /** @nullable */
   folderId?: string | null;
   nodeId: number;
-  trashed?: boolean;
+  trashed: boolean;
   showPagingOnMultiPageForms: MultiPageNavigationOption;
   pagingDetailsFormat: string;
   pageCaptionFormat: string;
@@ -1469,8 +1469,8 @@ export interface WorkflowTypeWithSettings {
   icon: string;
   group: string;
   settings: Setting[];
-  isConfigured?: boolean;
-  configurationErrors?: string[];
+  isConfigured: boolean;
+  configurationErrors: string[];
 }
 
 export type GetDataSourceParams = {

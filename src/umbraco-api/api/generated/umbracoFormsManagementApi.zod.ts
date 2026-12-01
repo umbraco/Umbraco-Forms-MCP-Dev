@@ -212,9 +212,9 @@ export const getConfigResponse = zod.object({
   "maxNumberOfColumnsInFormGroup": zod.int(),
   "manageSecurityWithUserGroups": zod.boolean(),
   "scheduledRecordDeletionEnabled": zod.boolean(),
-  "defaultDaysToRetainSubmittedRecordsFor": zod.int().optional(),
-  "defaultDaysToRetainApprovedRecordsFor": zod.int().optional(),
-  "defaultDaysToRetainRejectedRecordsFor": zod.int().optional(),
+  "defaultDaysToRetainSubmittedRecordsFor": zod.int(),
+  "defaultDaysToRetainApprovedRecordsFor": zod.int(),
+  "defaultDaysToRetainRejectedRecordsFor": zod.int(),
   "mandatoryFieldsetLegends": zod.boolean(),
   "disallowedFileUploadExtensions": zod.string(),
   "allowedFileUploadExtensions": zod.string(),
@@ -676,7 +676,7 @@ export const getFolderByIdResponse = zod.object({
   "name": zod.string(),
   "created": zod.iso.datetime({"local":true,"offset":true}),
   "parentId": zod.guid().nullish(),
-  "trashed": zod.boolean().optional()
+  "trashed": zod.boolean()
 })
 
 
@@ -738,7 +738,7 @@ export const getItemFolderQueryParams = zod.object({
 })
 
 export const getItemFolderResponseItem = zod.object({
-  "isTrashed": zod.boolean().optional(),
+  "isTrashed": zod.boolean(),
   "name": zod.string(),
   "id": zod.guid(),
   "flags": zod.array(zod.object({
@@ -892,7 +892,7 @@ export const postFormBody = zod.object({
 })).nullish(),
   "allowMultipleFileUploads": zod.boolean(),
   "mappedMemberPropertyAlias": zod.string().nullish(),
-  "memberPrefillMode": zod.enum(['None', 'ShowAndPrefill', 'HideAndPrefill']).optional()
+  "memberPrefillMode": zod.enum(['None', 'ShowAndPrefill', 'HideAndPrefill'])
 }))
 })),
   "condition": zod.union([zod.null(),zod.object({
@@ -976,7 +976,7 @@ export const postFormBody = zod.object({
   "prevLabel": zod.string().nullish(),
   "folderId": zod.guid().nullish(),
   "nodeId": zod.int(),
-  "trashed": zod.boolean().optional(),
+  "trashed": zod.boolean(),
   "showPagingOnMultiPageForms": zod.enum(['None', 'ShowAtTop', 'ShowAtBottom']),
   "pagingDetailsFormat": zod.string(),
   "pageCaptionFormat": zod.string(),
@@ -1186,7 +1186,7 @@ export const getFormByIdResponse = zod.object({
 })).nullish(),
   "allowMultipleFileUploads": zod.boolean(),
   "mappedMemberPropertyAlias": zod.string().nullish(),
-  "memberPrefillMode": zod.enum(['None', 'ShowAndPrefill', 'HideAndPrefill']).optional()
+  "memberPrefillMode": zod.enum(['None', 'ShowAndPrefill', 'HideAndPrefill'])
 }))
 })),
   "condition": zod.union([zod.null(),zod.object({
@@ -1270,7 +1270,7 @@ export const getFormByIdResponse = zod.object({
   "prevLabel": zod.string().nullish(),
   "folderId": zod.guid().nullish(),
   "nodeId": zod.int(),
-  "trashed": zod.boolean().optional(),
+  "trashed": zod.boolean(),
   "showPagingOnMultiPageForms": zod.enum(['None', 'ShowAtTop', 'ShowAtBottom']),
   "pagingDetailsFormat": zod.string(),
   "pageCaptionFormat": zod.string(),
@@ -1427,7 +1427,7 @@ export const putFormByIdBody = zod.object({
 })).nullish(),
   "allowMultipleFileUploads": zod.boolean(),
   "mappedMemberPropertyAlias": zod.string().nullish(),
-  "memberPrefillMode": zod.enum(['None', 'ShowAndPrefill', 'HideAndPrefill']).optional()
+  "memberPrefillMode": zod.enum(['None', 'ShowAndPrefill', 'HideAndPrefill'])
 }))
 })),
   "condition": zod.union([zod.null(),zod.object({
@@ -1511,7 +1511,7 @@ export const putFormByIdBody = zod.object({
   "prevLabel": zod.string().nullish(),
   "folderId": zod.guid().nullish(),
   "nodeId": zod.int(),
-  "trashed": zod.boolean().optional(),
+  "trashed": zod.boolean(),
   "showPagingOnMultiPageForms": zod.enum(['None', 'ShowAtTop', 'ShowAtBottom']),
   "pagingDetailsFormat": zod.string(),
   "pageCaptionFormat": zod.string(),
@@ -2010,7 +2010,7 @@ export const getFormScaffoldResponse = zod.object({
 })).nullish(),
   "allowMultipleFileUploads": zod.boolean(),
   "mappedMemberPropertyAlias": zod.string().nullish(),
-  "memberPrefillMode": zod.enum(['None', 'ShowAndPrefill', 'HideAndPrefill']).optional()
+  "memberPrefillMode": zod.enum(['None', 'ShowAndPrefill', 'HideAndPrefill'])
 }))
 })),
   "condition": zod.union([zod.null(),zod.object({
@@ -2094,7 +2094,7 @@ export const getFormScaffoldResponse = zod.object({
   "prevLabel": zod.string().nullish(),
   "folderId": zod.guid().nullish(),
   "nodeId": zod.int(),
-  "trashed": zod.boolean().optional(),
+  "trashed": zod.boolean(),
   "showPagingOnMultiPageForms": zod.enum(['None', 'ShowAtTop', 'ShowAtBottom']),
   "pagingDetailsFormat": zod.string(),
   "pageCaptionFormat": zod.string(),
@@ -2251,7 +2251,7 @@ export const getFormScaffoldByTemplateResponse = zod.object({
 })).nullish(),
   "allowMultipleFileUploads": zod.boolean(),
   "mappedMemberPropertyAlias": zod.string().nullish(),
-  "memberPrefillMode": zod.enum(['None', 'ShowAndPrefill', 'HideAndPrefill']).optional()
+  "memberPrefillMode": zod.enum(['None', 'ShowAndPrefill', 'HideAndPrefill'])
 }))
 })),
   "condition": zod.union([zod.null(),zod.object({
@@ -2335,7 +2335,7 @@ export const getFormScaffoldByTemplateResponse = zod.object({
   "prevLabel": zod.string().nullish(),
   "folderId": zod.guid().nullish(),
   "nodeId": zod.int(),
-  "trashed": zod.boolean().optional(),
+  "trashed": zod.boolean(),
   "showPagingOnMultiPageForms": zod.enum(['None', 'ShowAtTop', 'ShowAtBottom']),
   "pagingDetailsFormat": zod.string(),
   "pageCaptionFormat": zod.string(),
@@ -2908,7 +2908,7 @@ export const getFormByFormIdRecordResponse = zod.object({
   "id": zod.string(),
   "containsSensitiveData": zod.boolean(),
   "showOnListingScreen": zod.boolean(),
-  "isDateField": zod.boolean().optional()
+  "isDateField": zod.boolean()
 })),
   "results": zod.array(zod.object({
   "id": zod.int(),
@@ -2925,7 +2925,7 @@ export const getFormByFormIdRecordResponse = zod.object({
   "additionalData": zod.array(zod.object({
   "key": zod.string(),
   "value": zod.string().nullish()
-})).optional(),
+})),
   "member": zod.union([zod.null(),zod.object({
   "name": zod.string(),
   "email": zod.string(),
@@ -3527,8 +3527,8 @@ export const getWorkflowTypeResponseItem = zod.object({
   "isReadOnly": zod.boolean(),
   "isMandatory": zod.boolean()
 })),
-  "isConfigured": zod.boolean().optional(),
-  "configurationErrors": zod.array(zod.string()).optional()
+  "isConfigured": zod.boolean(),
+  "configurationErrors": zod.array(zod.string())
 })
 export const getWorkflowTypeResponse = zod.array(getWorkflowTypeResponseItem)
 
@@ -3557,6 +3557,6 @@ export const getWorkflowTypeByIdResponse = zod.object({
   "isReadOnly": zod.boolean(),
   "isMandatory": zod.boolean()
 })),
-  "isConfigured": zod.boolean().optional(),
-  "configurationErrors": zod.array(zod.string()).optional()
+  "isConfigured": zod.boolean(),
+  "configurationErrors": zod.array(zod.string())
 })
