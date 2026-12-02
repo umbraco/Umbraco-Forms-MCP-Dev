@@ -36,7 +36,8 @@ DB_NAME="umbraco-mcp-engage-$DIR_SLUG"
 git -C "$PROJECT_DIR" fetch origin 2>/dev/null || true
 
 BASE_BRANCH=""
-for candidate in dev main master; do
+# This is the Umbraco 19 line: branch from v19/dev, as every v19 feature branch does.
+for candidate in v19/dev dev main master; do
   if git -C "$PROJECT_DIR" rev-parse --verify "origin/$candidate" >/dev/null 2>&1; then
     BASE_BRANCH="origin/$candidate"
     break
@@ -44,7 +45,7 @@ for candidate in dev main master; do
 done
 
 if [ -z "$BASE_BRANCH" ]; then
-  echo "Error: could not find base branch (dev, main, or master)" >&2
+  echo "Error: could not find base branch (v19/dev, dev, main, or master)" >&2
   exit 1
 fi
 

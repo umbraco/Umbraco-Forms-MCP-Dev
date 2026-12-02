@@ -9,6 +9,7 @@ exports[`query-analytics-submissions should return a submissions time series usi
       "entries",
       "uniqueMembers",
     ],
+    "compare": null,
     "currentPage": 1,
     "fromRow": 1,
     "rows": [
@@ -52,6 +53,11 @@ exports[`query-analytics-submissions should return a submissions time series usi
     "toRow": 7,
     "totalPages": 1,
     "totalRows": 7,
+    "totals": [
+      null,
+      0,
+      0,
+    ],
     "uniqueMembers": 0,
   },
 }

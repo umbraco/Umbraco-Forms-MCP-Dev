@@ -7,7 +7,7 @@
  *
  * The CMS developer MCP (`@umbraco-cms/mcp-dev`) is chained in-process, so its
  * tools appear next to the Forms tools with a `cms--` prefix — the hosted
- * counterpart of the `npx @umbraco-cms/mcp-dev@18` subprocess the stdio entry
+ * counterpart of the `npx @umbraco-cms/mcp-dev@^19.0.0-beta.3` subprocess the stdio entry
  * point chains (config/mcp-servers.ts). A Worker can't spawn a subprocess.
  *
  * NOTE: This file is built by wrangler (not tsup) because it uses
@@ -119,11 +119,11 @@ const options: HostedMcpServerOptions = {
   //
   // Each Cloud project served by this Worker must register an OpenIddict
   // client with this id and the Worker's redirect URI. The
-  // `Umbraco.Mcp.HostedAuth` package does that, following its
-  // `umbraco-{product}-{variant}-mcp-hosted` convention; for a hand-written
+  // `Umbraco.Mcp.HostedAuth` package does that, following its single-MCP
+  // `umbraco-{product}-mcp-hosted` convention; for a hand-written
   // composer see umbraco/McpHostedClientsComposer.Cloud.cs.
   siteRouting: umbracoCloudSiteRouting({
-    oauthClientId: "umbraco-forms-developer-mcp-hosted",
+    oauthClientId: "umbraco-forms-mcp-hosted",
   }),
 
   // Version Check

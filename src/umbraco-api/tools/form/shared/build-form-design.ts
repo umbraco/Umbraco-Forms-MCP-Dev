@@ -398,6 +398,7 @@ export function formDesignDefaults(formId: string): Record<string, unknown> {
     pageCaptionFormat: "Page {0}",
     showSummaryPageOnMultiPageForms: false,
     summaryLabel: "Summary of Entry",
+    trashed: false,
   };
 }
 
