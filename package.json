@@ -1,6 +1,6 @@
 {
   "name": "@umbraco-forms/mcp",
-  "version": "18.3.1",
+  "version": "19.0.0-beta.1",
   "type": "module",
   "description": "MCP server for forms-mcp-server",
   "main": "dist/index.js",
@@ -67,7 +67,7 @@
     "@types/node": "^26.1.2",
     "@types/uuid": "^10.0.0",
     "@types/yargs": "^17.0.33",
-    "@umbraco-cms/mcp-dev": "^18.3.0",
+    "@umbraco-cms/mcp-dev": "^19.0.0-beta.3",
     "agents": "^0.6.0",
     "jest": "^30.4.2",
     "msw": "^2.14.6",

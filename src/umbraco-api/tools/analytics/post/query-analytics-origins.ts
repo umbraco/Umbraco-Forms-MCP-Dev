@@ -18,8 +18,6 @@ import {
   analyticsQueryResultSchema,
   buildAnalyticsQueryPayload,
   COLUMN_VALUES,
-  DIMENSION_VALUES,
-  DIMENSIONS_SUMMARY,
   METRIC_VALUES,
   METRICS_SUMMARY,
   withMappedAnalyticsRows,
@@ -28,17 +26,24 @@ import { withFormsFeature } from "../../shared/forms-version.js";
 
 type ApiClient = ReturnType<typeof getUmbracoFormsManagementAPI>;
 
+// The origins query is one form's submissions over time, per page: the server
+// requires a formId (it fails with a 500 without one) and accepts exactly one
+// time dimension; each row also carries the page name.
 const inputSchema = {
   ...analyticsCommonInputShape,
+  formId: z
+    .uuid()
+    .describe("The form to report on, by its id. Required: origins are reported for one form at a time."),
   metrics: z
     .array(z.enum(METRIC_VALUES))
     .default(["entries"])
     .describe(`Metrics to include as columns. Available: ${METRICS_SUMMARY}.`),
   dimensions: z
-    .array(z.enum(DIMENSION_VALUES))
-    .default(["pageId", "pageName", "pageUrl"])
+    .array(z.enum(["date", "week", "month"]))
+    .length(1)
+    .default(["date"])
     .describe(
-      `Dimensions to group rows by (one row per unique combination). Available: ${DIMENSIONS_SUMMARY}. Defaults to one row per page/URL the form was submitted from.`,
+      "The time bucket for the series: exactly one of date (calendar day), week or month. Each row is one bucket for one page, with the page name included. Defaults to date.",
     ),
   sort: z
     .enum(COLUMN_VALUES)
@@ -51,11 +56,11 @@ const outputSchema = analyticsQueryResultSchema;
 const QueryAnalyticsOriginsTool = {
   name: "query-analytics-origins",
   description:
-    "Gets a detailed breakdown of where form submissions originated from — which pages/URLs the " +
-    "form was embedded on and how many entries each contributed. Read-only: this only queries " +
-    "existing submission data, it does not create or change anything. Use this when you need the " +
-    "full per-page list of origins; use query-analytics-origins-overview instead for a more " +
-    "condensed summary view.",
+    "Gets a time series of where one form's submissions originated from — for each day, week or " +
+    "month, the pages the form was submitted from and how many entries each contributed. Requires " +
+    "the form's id. Read-only: this only queries existing submission data, it does not create or " +
+    "change anything. Use query-analytics-origins-overview instead for one total per page over the " +
+    "whole date range.",
   inputSchema,
   outputSchema,
   slices: ["read"],

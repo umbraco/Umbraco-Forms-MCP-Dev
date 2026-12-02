@@ -7,7 +7,7 @@
  *
  * The CMS developer MCP (`@umbraco-cms/mcp-dev`) is chained in-process, so its
  * tools appear next to the Forms tools with a `cms--` prefix — the hosted
- * counterpart of the `npx @umbraco-cms/mcp-dev@18` subprocess the stdio entry
+ * counterpart of the `npx @umbraco-cms/mcp-dev@^19.0.0-beta.3` subprocess the stdio entry
  * point chains (config/mcp-servers.ts). A Worker can't spawn a subprocess.
  *
  * NOTE: This file is built by wrangler (not tsup) because it uses

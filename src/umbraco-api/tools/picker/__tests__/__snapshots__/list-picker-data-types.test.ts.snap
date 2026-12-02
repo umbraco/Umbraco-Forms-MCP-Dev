@@ -7,51 +7,19 @@ exports[`list-picker-data-types should list picker data types 1`] = `
     "items": [
       {
         "id": "00000000-0000-0000-0000-000000000000",
-        "value": "[BlockList] Icon List",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "[BlockList] Main Content",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "[Dropdown] Spacing",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "[ElementPicker] Categories",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "[MediaPicker] SVG Image",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "[MNTP] Authors",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "[MultiUrlPicker] Single Url Picker",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "[Slider] Spacing",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "[Toggle] Default True",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
         "value": "Approved Color",
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
-        "value": "Checkbox list",
+        "value": "Author Picker (single)",
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
-        "value": "Content Picker",
+        "value": "Category Picker (multiple)",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Checkbox list",
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
@@ -67,11 +35,7 @@ exports[`list-picker-data-types should list picker data types 1`] = `
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
-        "value": "Dropdown",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "Dropdown multiple",
+        "value": "Icon Media Picker",
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
@@ -115,6 +79,10 @@ exports[`list-picker-data-types should list picker data types 1`] = `
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Link Picker (single)",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
         "value": "List View - Content",
       },
       {
@@ -123,23 +91,11 @@ exports[`list-picker-data-types should list picker data types 1`] = `
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Main Content Block List",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
         "value": "Media Picker",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "Member Picker",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "Multi URL Picker",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "Multiple Image Media Picker",
-      },
-      {
-        "id": "00000000-0000-0000-0000-000000000000",
-        "value": "Multiple Media Picker",
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
@@ -151,7 +107,43 @@ exports[`list-picker-data-types should list picker data types 1`] = `
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Rich Text (Standard)",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
         "value": "Richtext editor",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Select List",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Single Document Picker",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Single Image Media Picker",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Single Media Picker",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Single Member Picker",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Single Select Dropdown",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Social Links",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Spacing Dropdown",
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
@@ -164,6 +156,10 @@ exports[`list-picker-data-types should list picker data types 1`] = `
       {
         "id": "00000000-0000-0000-0000-000000000000",
         "value": "Textstring",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "Toggle (default on)",
       },
       {
         "id": "00000000-0000-0000-0000-000000000000",
@@ -188,6 +184,10 @@ exports[`list-picker-data-types should list picker data types 1`] = `
       {
         "id": "00000000-0000-0000-0000-000000000000",
         "value": "Upload Video",
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "value": "URL Picker",
       },
     ],
   },

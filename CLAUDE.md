@@ -11,10 +11,19 @@ and published to npm. User-facing docs are in `README.md`; repo setup is in `CON
 
 | Umbraco | Branches | Package version | npm dist-tags |
 |---------|----------|-----------------|---------------|
-| **18** | **`main` (releases), `dev` (integration)** | **18.x** | **`latest`, `beta`** |
+| **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.0.0-beta.x** | **`beta`** |
+| 18 | `main` (releases), `dev` (integration) | 18.x | `latest`, `beta` |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x | `lts-17`, `lts-17-beta` |
 
-This is the Umbraco 18 line. The chained CMS MCP is `@umbraco-cms/mcp-dev@18`. The v17 line is
+This is the Umbraco 19 line: Umbraco 19 + Umbraco Forms 19.x, generated from Forms 19's
+`/umbraco/openapi/forms-management.json` (the same path as on 18). Umbraco 19 has no stable release
+yet, so versions are `19.0.0-beta.x`; the pipeline picks the npm dist-tag from the version suffix, so
+they publish under `beta` and never move `latest` (the Umbraco 18 line). Before a stable 19.x is
+published (it would take `latest`), `main` has to move to `lts-18*` dist-tags and `--latest=false`,
+as `v17/main` did. The chained CMS MCP is `@umbraco-cms/mcp-dev@^19.0.0-beta.3`: a bare `@19`
+doesn't resolve while only 19.x prereleases exist. The demo site is Umbraco 19.0.0-rc2, Forms
+19.0.0-rc1 and Clean 19.0.0-rc04 on `net11.0` (.NET 11 SDK; CI uses `11.0.x`), on its own database
+(e.g. `FormsMcpDbV19`, set locally). `main`/`dev` are the Umbraco 18 line. The v17 line is
 generated from Umbraco 17's Swashbuckle spec (`/umbraco/swagger/forms-management/swagger.json`)
 and its `CLAUDE.md` lists what differs; Umbraco 17 work never merges into `main`/`dev`. The SDK
 packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.1.x`),
@@ -22,7 +31,7 @@ which must also be the one the chained `@umbraco-cms/mcp-dev` depends on (see Ho
 
 ### Supporting every Forms release on the major
 
-The client is generated from the newest Forms 18.x, but the tools support every release on the
+The client is generated from the newest Forms 19.x, but the tools support every release on the
 major. Forms added endpoints and response properties partway through each major, at a different
 minor on each, so every gate looks up the connected major's own minimum. Both mechanisms are
 identical on the v17 line:
@@ -32,41 +41,48 @@ identical on the v17 line:
 reads the installed version from the package manifest and, if it predates the endpoint, replaces
 the bare 404 with a message naming the version needed. Successful calls cost nothing extra.
 
-| Feature | Endpoints | 18.x | 17.x |
-|---------|-----------|------|------|
-| `recycleBin` | `PUT /{form,folder}/{id}/restore`, `DELETE .../permanent`, `GET .../original-parent`, `GET /tree/recycle-bin/*`, `DELETE /recycle-bin/empty` | 18.2.0 | 17.6.0 |
-| `formVersions` | `GET /form/{id}/version`, `GET /form/version/{versionId}`, `POST .../rollback`, `PUT .../prevent-cleanup` | 18.2.0 | 17.6.0 |
-| `formAuditLog` | `GET /form/{id}/audit-log` | 18.2.0 | 17.6.0 |
-| `recordWrite` | `POST /form/{formId}/record`, `DELETE /form/{formId}/record/{recordId}` | 18.2.0 | 17.6.0 |
-| `memberForms` | `GET /member/linkable-properties`, `/member/{memberKey}/form-summaries` | 18.1.0 | 17.5.0 |
-| `prevalueSourceTextFile` | `GET /prevalue-source/{id}/text-file/{fileName}` | 18.0.0 | 17.4.0 |
-| `formCollection` | `GET /form/collection` | 18.0.0 | 17.3.0 |
-| `analytics` | `POST /analytics/*` | 18.0.0 | 17.3.0 |
-| `formSearch` | `GET /form/search` (`create-form-from-data-source` falls back to `GET /form`) | 18.0.0 | 17.2.0 |
-| `formReferences` | `GET /form/are-referenced`, `/form/{id}/referenced-by`, `/referenced-descendants` | 18.0.0 | 17.2.0 |
-| `treeAncestors` | `GET /tree/{form,data-source,prevalue-source}/ancestors` | 18.0.0 | 17.1.0 |
+| Feature | Endpoints | 19.x | 18.x | 17.x |
+|---------|-----------|------|------|------|
+| `recycleBin` | `PUT /{form,folder}/{id}/restore`, `DELETE .../permanent`, `GET .../original-parent`, `GET /tree/recycle-bin/*`, `DELETE /recycle-bin/empty` | 19.0.0 | 18.2.0 | 17.6.0 |
+| `formVersions` | `GET /form/{id}/version`, `GET /form/version/{versionId}`, `POST .../rollback`, `PUT .../prevent-cleanup` | 19.0.0 | 18.2.0 | 17.6.0 |
+| `formAuditLog` | `GET /form/{id}/audit-log` | 19.0.0 | 18.2.0 | 17.6.0 |
+| `recordWrite` | `POST /form/{formId}/record`, `DELETE /form/{formId}/record/{recordId}` | 19.0.0 | 18.2.0 | 17.6.0 |
+| `memberForms` | `GET /member/linkable-properties`, `/member/{memberKey}/form-summaries` | 19.0.0 | 18.1.0 | 17.5.0 |
+| `prevalueSourceTextFile` | `GET /prevalue-source/{id}/text-file/{fileName}` | 19.0.0 | 18.0.0 | 17.4.0 |
+| `formCollection` | `GET /form/collection` | 19.0.0 | 18.0.0 | 17.3.0 |
+| `analytics` | `POST /analytics/*` | 19.0.0 | 18.0.0 | 17.3.0 |
+| `formSearch` | `GET /form/search` (`create-form-from-data-source` falls back to `GET /form`) | 19.0.0 | 18.0.0 | 17.2.0 |
+| `formReferences` | `GET /form/are-referenced`, `/form/{id}/referenced-by`, `/referenced-descendants` | 19.0.0 | 18.0.0 | 17.2.0 |
+| `treeAncestors` | `GET /tree/{form,data-source,prevalue-source}/ancestors` | 19.0.0 | 18.0.0 | 17.1.0 |
 
 **Response properties** - `MID_LINE_PROPERTIES` in `api/relax-mid-line-fields.ts`, an orval input
 transformer that drops them from `required`, so output schemas accept responses from releases that
-don't send them yet (on 18.x: `Field.memberPrefillMode` and `WorkflowTypeWithSettings.isConfigured`
+don't send them yet. Forms 19.0 sends every one of them, so on this line the list is empty until a
+later 19.x adds a property (on 18.x: `Field.memberPrefillMode` and `WorkflowTypeWithSettings.isConfigured`
 before 18.1, `trashed` and the record search's `additionalData`/`isDateField` before 18.2, and
 the config's `defaultDaysToRetain*RecordsFor` and the folder item's `isTrashed` before 18.3). The
 file lists the first release for each.
 
+Every gated endpoint is in Forms 19.0, so each feature's 19.x minimum is 19.0.0 (prerelease
+suffixes are ignored, so 19.0.0-rc1 counts as 19.0.0).
+
 Never gate on a single version ("18.1 or later") - that refuses the feature on 17.x releases that
 have it. When a regenerated spec gains an endpoint or a required response property, find the first
 release that has it (the Management API controllers and models of each `release-17.*` /
-`release-18.*` tag in the Umbraco Forms repo) and add it to the matching table.
+`release-18.*` / `release-19.*` tag in the Umbraco Forms repo) and add it to the matching table.
 
 ## Gitflow
 
-- `dev` - integration branch, all feature branches merge here
-- `main` - release branch, only merged from `dev`
+- `dev` - integration branch of the Umbraco 18 line; its feature branches merge here
+- `main` - release branch of the Umbraco 18 line, only merged from `dev`
 - Feature branches: `feature/<name>`, `fix/<name>`, `chore/<name>`, `docs/<name>`
 - `v17/dev` / `v17/main` - a second, parallel branch pair with the same relationship as
-  `dev`/`main`, tracking the Umbraco 17 line instead of the current (Umbraco 18) line that
+  `dev`/`main`, tracking the Umbraco 17 line instead of the Umbraco 18 line that
   `dev`/`main` track. Feature branches: `v17/feature/<name>` (and `v17/fix/`, `v17/chore/`, …).
   Releases on this line are cut from `v17/dev` into `v17/main`, never from `dev`.
+- `v19/dev` / `v19/main` - this branch pair, the Umbraco 19 line, with the same relationship.
+  Feature branches: `v19/feature/<name>` (and `v19/fix/`, `v19/chore/`, …). Releases are cut from
+  `v19/dev` into `v19/main`.
 
 ## Release process
 
@@ -262,7 +278,7 @@ Integration tests require an API user in Umbraco with Client ID `umbraco-back-of
 node scripts/create-api-user.mjs http://localhost:9219 admin@admin.com 1234567890
 ```
 
-The script's Swagger OAuth `redirect_uri` must match the `umbraco-swagger` OpenIddict client's registered redirect URI for the installed CMS version: `/umbraco/openapi/oauth2-redirect.html` on Umbraco 18 (this line), `/umbraco/swagger/oauth2-redirect.html` on Umbraco 17.
+The script's Swagger OAuth `redirect_uri` must match the `umbraco-swagger` OpenIddict client's registered redirect URI for the installed CMS version: `/umbraco/openapi/oauth2-redirect.html` on Umbraco 18 and 19 (this line), `/umbraco/swagger/oauth2-redirect.html` on Umbraco 17.
 
 **Manual alternative:** create the user via the Umbraco backoffice UI:
 
@@ -313,7 +329,7 @@ orval awaits transformers, so it can also make an HTTP call).
 
 **The value does not come from the spec.** Every Umbraco Management API spec hard-codes
 `info.version` to the literal string `"Latest"` — `ConfigureUmbracoManagementApiSwaggerGenOptions`
-in Umbraco CMS, on 15.x through 18.x — as does the shared `ConfigureUmbracoSwaggerGenOptions`
+in Umbraco CMS, on 15.x through 19.x — as does the shared `ConfigureUmbracoSwaggerGenOptions`
 that add-ons (Forms, Commerce, Deploy, …) inherit. There is no version anywhere else in the
 document, and none in the response headers.
 
@@ -361,7 +377,7 @@ The Cloudflare Worker entry point for hosted deployment. Key configuration:
 
 ### CMS chaining
 
-stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@18` subprocess (`config/mcp-servers.ts`); a
+stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@^19.0.0-beta.3` subprocess (`config/mcp-servers.ts`); a
 Worker can't spawn one, so `worker.ts` chains `@umbraco-cms/mcp-dev` **in-process** with
 `registerChainedTools` from `@umbraco-cms/mcp-hosted`. Same `cms--` prefix, and admin
 readonly/mode/slice settings apply to them too.
@@ -384,7 +400,7 @@ the demo site plus
 drop the Inspector's proxy settings on the OAuth callback and never reconnect.
 
 - `@umbraco-cms/mcp-dev` is a **devDependency**: only the Worker bundle uses it, and wrangler builds
-  that from a checkout. Keep its major on this line's Umbraco major (`^18` here, `^17` on `v17/dev`).
+  that from a checkout. Keep its major on this line's Umbraco major (`^19.0.0-beta.3` here, `^18` on `dev`, `^17` on `v17/dev`).
 - It must share **one copy** of `@umbraco-cms/mcp-server-sdk` and `@umbraco-cms/mcp-hosted` with
   this package. The hosted library puts the signed-in user's token on its SDK client; a second,
   nested SDK copy under `mcp-dev` would send every CMS call without it. After bumping either,

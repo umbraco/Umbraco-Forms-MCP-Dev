@@ -95,8 +95,8 @@ public class RegisterMcpHostedClientsHandler
             DisplayName: "Umbraco Forms MCP Worker",
             WorkerOrigins:
             [
-                "https://forms.developer.18.mcp.umbraco.ai",
-                "https://forms.developer.18.dev.mcp.umbraco.ai",
+                "https://forms.developer.19.mcp.umbraco.ai",
+                "https://forms.developer.19.dev.mcp.umbraco.ai",
             ]),
     ];
 

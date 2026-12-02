@@ -1,13 +1,24 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`query-analytics-origins should return submission origins broken down by page/URL using default metrics and dimensions 1`] = `
+exports[`query-analytics-origins should return a form's submission origins over time using default metrics and dimensions 1`] = `
 {
-  "content": [
-    {
-      "text": "{"status":500,"title":"Internal Server Error"}",
-      "type": "text",
-    },
-  ],
-  "isError": true,
+  "content": [],
+  "structuredContent": {
+    "columns": [
+      "date",
+      "pageName",
+      "entries",
+    ],
+    "compare": null,
+    "currentPage": 1,
+    "fromRow": 1,
+    "rows": [],
+    "rowsPerPage": 9999,
+    "toRow": 0,
+    "totalPages": 1,
+    "totalRows": 0,
+    "totals": null,
+    "uniqueMembers": 0,
+  },
 }
 `;
