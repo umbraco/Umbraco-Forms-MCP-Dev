@@ -26,7 +26,7 @@ Mirrors the Umbraco CMS MCP's and Automate MCP's `v17/*` branches:
   (3.1) and `/umbraco/openapi/oauth2-redirect.html`.
 - `orval.config.ts` reads the spec from `UMBRACO_BASE_URL`, the same instance the target-major
   transformer queries, so `npm run generate` can't mix one install's spec with another's version.
-- The demo site is Umbraco.Cms 17.7.0, Umbraco.Forms 17.7.0, Clean 7.0.8, with its own database
+- The demo site is Umbraco.Cms 17.7.0, Umbraco.Forms 17.7.1, Clean 7.0.8, with its own database
   (`FormsMcpDbV17`) - Umbraco can't migrate down, so never point it at a database a v18 site has
   used. To run it beside a v18 site, start it on other ports (e.g. 44391/9220).
 - Swashbuckle's spec differs from Umbraco 18's in ways the generated code shows: enum references
