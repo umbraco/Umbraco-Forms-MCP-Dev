@@ -1,6 +1,6 @@
 {
   "name": "@umbraco-forms/mcp",
-  "version": "18.3.3",
+  "version": "18.3.4",
   "type": "module",
   "description": "MCP server for Umbraco Forms",
   "main": "dist/index.js",
