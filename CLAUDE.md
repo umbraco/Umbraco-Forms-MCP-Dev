@@ -12,13 +12,13 @@ and published to npm. User-facing docs are in `README.md`; repo setup is in `CON
 | Umbraco | Branches | Package version | npm dist-tags |
 |---------|----------|-----------------|---------------|
 | **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.x** | **`latest`, `beta`** |
-| 18 | `main` (releases), `dev` (integration) | 18.x | `lts-18`, `lts-18-beta` |
+| 18 | `main` (releases), `dev` (integration) | 18.x | `sts-18`, `sts-18-beta` |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x | `lts-17`, `lts-17-beta` |
 
 This is the Umbraco 19 line: Umbraco 19 + Umbraco Forms 19.x, generated from Forms 19's
 `/umbraco/openapi/forms-management.json` (the same path as on 18). The pipeline picks the npm
 dist-tag from the version suffix, so stable 19.x releases publish under `latest` and prereleases
-under `beta`/`rc`. The Umbraco 18 line (`main`) publishes under `lts-18*` dist-tags with
+under `beta`/`rc`. The Umbraco 18 line (`main`) publishes under `sts-18*` dist-tags with
 `--latest=false`, as `v17/main` does under `lts-17*`, so it never takes `latest` back. The chained
 CMS MCP is `@umbraco-cms/mcp-dev@19`. The demo site is Umbraco 19.0.0, Forms
 19.0.0 and Clean 19.0.0-rc04 (no stable Clean 19 yet) on `net11.0` (.NET 11 SDK; CI uses

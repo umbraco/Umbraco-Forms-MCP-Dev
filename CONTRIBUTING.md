@@ -14,7 +14,7 @@ Forms Delivery API (see [Forms Delivery API](#forms-delivery-api)).
 | Umbraco | Branches | Package version | npm dist-tags |
 |---------|----------|-----------------|---------------|
 | **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.x** | **`latest`, `beta`, …** |
-| 18 | `main` (releases), `dev` (integration) | 18.x | `lts-18`, `lts-18-beta`, … |
+| 18 | `main` (releases), `dev` (integration) | 18.x | `sts-18`, `sts-18-beta`, … |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x | `lts-17`, `lts-17-beta`, … |
 
 You're on the Umbraco 19 line. Feature branches come off `v19/dev` and never merge into
