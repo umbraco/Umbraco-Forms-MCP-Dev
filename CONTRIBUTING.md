@@ -13,8 +13,8 @@ Forms Delivery API (see [Forms Delivery API](#forms-delivery-api)).
 
 | Umbraco | Branches | Package version | npm dist-tags |
 |---------|----------|-----------------|---------------|
-| **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.0.0-beta.x** | **`beta`** |
-| 18 | `main` (releases), `dev` (integration) | 18.x | `latest`, `beta`, … |
+| **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.x** | **`latest`, `beta`, …** |
+| 18 | `main` (releases), `dev` (integration) | 18.x | `sts-18`, `sts-18-beta`, … |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x | `lts-17`, `lts-17-beta`, … |
 
 You're on the Umbraco 19 line. Feature branches come off `v19/dev` and never merge into
@@ -59,7 +59,7 @@ docker exec forms-mcp-sql /opt/mssql-tools18/bin/sqlcmd \
 ### 3. Start the demo Umbraco + Forms instance
 
 `demo-site/` is a working Umbraco Forms install already checked into this repo: on this `v19/*`
-line, Umbraco 19.0.0-rc2, Umbraco Forms 19.0.0-rc1 and Clean 19.0.0-rc04 on `net11.0`.
+line, Umbraco 19.0.0, Umbraco Forms 19.0.0 and Clean 19.0.0-rc04 on `net11.0`.
 
 ```bash
 npm run start:umbraco

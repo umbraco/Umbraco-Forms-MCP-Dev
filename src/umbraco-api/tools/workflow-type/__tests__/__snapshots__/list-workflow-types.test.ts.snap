@@ -72,7 +72,7 @@ exports[`list-workflow-types should list registered workflow types 1`] = `
             "defaultValue": "",
             "description": "POST or GET",
             "displayOrder": 20,
-            "isMandatory": false,
+            "isMandatory": true,
             "isReadOnly": false,
             "name": "Method",
             "prevalues": [
