@@ -36,7 +36,7 @@ differ between them.
 (Umbraco 18 is a short-term support release); install `@sts-18`.
 The Umbraco 17 line is published under the `lts-17` dist-tag, so it never takes over `latest`.
 
-Every Umbraco Forms 19.x release works (checked against 19.0.0-rc1, which has every endpoint
+Every Umbraco Forms 19.x release works (checked against 19.0.0, which has every endpoint
 below). On the 17 and 18 lines some arrived partway through, at a different minor on each major; on
 an older release the tools that need them fail with a message naming the version they need, and
 the rest are unaffected:
