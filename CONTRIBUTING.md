@@ -59,7 +59,7 @@ docker exec forms-mcp-sql /opt/mssql-tools18/bin/sqlcmd \
 ### 3. Start the demo Umbraco + Forms instance
 
 `demo-site/` is a working Umbraco Forms install already checked into this repo: on this `v19/*`
-line, Umbraco 19.0.0, Umbraco Forms 19.0.0-rc1 and Clean 19.0.0-rc04 on `net11.0`.
+line, Umbraco 19.0.0, Umbraco Forms 19.0.0 and Clean 19.0.0-rc04 on `net11.0`.
 
 ```bash
 npm run start:umbraco

@@ -14,6 +14,6 @@
     <PackageVersion Include="Umbraco.Cms" Version="19.0.0" />
     <PackageVersion Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="19.0.0" />
     <PackageVersion Include="Microsoft.ICU.ICU4C.Runtime" Version="$(UmbracoAppLocalIcuVersion)" />
-    <PackageVersion Include="Umbraco.Forms" Version="19.0.0-rc1" />
+    <PackageVersion Include="Umbraco.Forms" Version="19.0.0" />
   </ItemGroup>
 </Project>
