@@ -127,7 +127,7 @@ exports[`list-prevalue-source-types should list built-in prevalue source types 1
               "Node order",
               "Alphabetical",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
         ],
         "unique": "de996870-c45a-11de-8a39-0800200c9a66",

@@ -6,9 +6,6 @@ exports[`list-themes should list available themes 1`] = `
   "structuredContent": {
     "items": [
       {
-        "name": "bootstrap3-horizontal",
-      },
-      {
         "name": "default",
       },
     ],

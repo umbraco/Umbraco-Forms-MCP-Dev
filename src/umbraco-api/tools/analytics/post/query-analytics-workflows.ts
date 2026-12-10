@@ -29,8 +29,13 @@ import { withFormsFeature } from "../../shared/forms-version.js";
 
 type ApiClient = ReturnType<typeof getUmbracoFormsManagementAPI>;
 
+// The server reports workflow runs for one form only ("A form identifier is
+// required for the workflows overview.").
 const inputSchema = {
   ...analyticsCommonInputShape,
+  formId: z
+    .uuid()
+    .describe("The form to report on, by its id. Required: the server reports this for one form at a time."),
   metrics: z
     .array(z.enum(METRIC_VALUES))
     .default(["triggered", "success", "failures"])
@@ -52,8 +57,8 @@ const outputSchema = analyticsQueryResultSchema;
 const QueryAnalyticsWorkflowsTool = {
   name: "query-analytics-workflows",
   description:
-    "Gets workflow run analytics — how many times workflows were triggered and how many runs " +
-    "succeeded vs. failed, grouped per workflow by default. Read-only: this only queries existing " +
+    "Gets workflow run analytics for one form — how many times its workflows were triggered and " +
+    "how many runs succeeded vs. failed, grouped per workflow by default. Requires the form's id. Read-only: this only queries existing " +
     "workflow-run data, it does not trigger, retry, or change any workflow. Use this to investigate " +
     "workflow reliability or errors; use query-analytics-overview for a broader per-form summary " +
     "that includes a total workflow error count.",

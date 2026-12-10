@@ -13,17 +13,20 @@ Forms Delivery API (see [Forms Delivery API](#forms-delivery-api)).
 
 | Umbraco | Branches | Package version | npm dist-tags |
 |---------|----------|-----------------|---------------|
-| **18** | **`main` (releases), `dev` (integration)** | **18.x** | **`latest`, `beta`, …** |
+| **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.x** | **`latest`, `beta`, …** |
+| 18 | `main` (releases), `dev` (integration) | 18.x | `sts-18`, `sts-18-beta`, … |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x | `lts-17`, `lts-17-beta`, … |
 
-Umbraco 17 work goes on `v17/dev` and never merges into `main`/`dev`. A fix both lines need lands
-on each separately. The v17 line's demo site uses its own database (`FormsMcpDbV17`): Umbraco only
-migrates forward, so never point a v18 site at it, or a v17 site at `FormsMcpDb`.
+You're on the Umbraco 19 line. Feature branches come off `v19/dev` and never merge into
+`main`/`dev` or `v17/*`; a fix several lines need lands on each separately. Give the 19 demo site
+its own database, e.g. `FormsMcpDbV19`, set in `demo-site/appsettings.local.json` and never
+committed (the committed file still names `FormsMcpDb`). Umbraco only migrates forward, so pointing
+a v19 site at a database a v18 site uses upgrades it, and Umbraco 18 can't use it again.
 
 ## Prerequisites
 
 - Node.js 22.23.4+, 24.22.1+ or 26.12.1+ (CVE-2026-111497)
-- .NET SDK 10.0 and SQL Server reachable at `localhost:1433` — **only if you're running the
+- .NET SDK 11.0 (Umbraco 19 targets `net11.0`) and SQL Server reachable at `localhost:1433` — **only if you're running the
   bundled `demo-site/`** (see below). Pointing this server at an existing Umbraco Forms
   instance instead needs neither.
 
@@ -55,7 +58,8 @@ docker exec forms-mcp-sql /opt/mssql-tools18/bin/sqlcmd \
 
 ### 3. Start the demo Umbraco + Forms instance
 
-`demo-site/` is a working Umbraco Forms install already checked into this repo.
+`demo-site/` is a working Umbraco Forms install already checked into this repo: on this `v19/*`
+line, Umbraco 19.0.0, Umbraco Forms 19.0.0 and Clean 19.0.0-rc04 on `net11.0`.
 
 ```bash
 npm run start:umbraco
@@ -277,7 +281,7 @@ Integration tests run against the real Umbraco instance from the Quick Start abo
 
 ```bash
 npm test                      # full integration suite
-npm run test:changed          # only tests related to files changed vs dev/main
+npm run test:changed          # only tests related to files changed vs v19/dev (then dev/main)
 npm run test:rerun-failures   # re-run only what failed last time (reads test-failures.log)
 npm run test:evals            # LLM-based acceptance tests (needs Claude Code subscription or ANTHROPIC_API_KEY)
 ```
@@ -313,8 +317,8 @@ This also re-stamps `src/config/umbraco-target.generated.ts` from your connected
 
 ## CI
 
-- `.github/workflows/test.yml` spins up SQL Server + a real Umbraco instance and runs the integration suite per tool collection on every push/PR to `dev`/`main`.
-- `.github/workflows/release-tag.yml` tags `v<version>` and creates a GitHub Release whenever `package.json`'s version changes on `main`.
+- `.github/workflows/test.yml` spins up SQL Server + a real Umbraco instance and runs the integration suite per tool collection on every push/PR to `dev`/`main`/`v19/dev`/`v19/main`.
+- `.github/workflows/release-tag.yml` tags `v<version>` and creates a GitHub Release whenever `package.json`'s version changes on `v19/main` (this line's release branch).
 
 ## Deploying as a Hosted Worker
 

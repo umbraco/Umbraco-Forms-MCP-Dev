@@ -2,12 +2,33 @@
 
 exports[`query-analytics-workflows should return workflow run analytics using default metrics and dimensions 1`] = `
 {
-  "content": [
-    {
-      "text": "{"type":"Error","title":"Invalid query","status":400,"detail":"A form identifier is required for the workflows overview."}",
-      "type": "text",
-    },
-  ],
-  "isError": true,
+  "content": [],
+  "structuredContent": {
+    "columns": [
+      "workflowId",
+      "workflowName",
+      "triggered",
+      "success",
+      "failures",
+    ],
+    "compare": null,
+    "currentPage": 1,
+    "fromRow": 1,
+    "rows": [
+      {
+        "failures": 0,
+        "success": 0,
+        "triggered": 0,
+        "workflowId": "00000000-0000-0000-0000-000000000000",
+        "workflowName": "Send template email to mcp-api@localhost",
+      },
+    ],
+    "rowsPerPage": 50,
+    "toRow": 1,
+    "totalPages": 1,
+    "totalRows": 1,
+    "totals": null,
+    "uniqueMembers": 0,
+  },
 }
 `;

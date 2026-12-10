@@ -13,7 +13,8 @@
  *
  * Minimums were read from the Management API controllers of every Umbraco
  * Forms 17.x and 18.x release, and checked against the swagger documents
- * Forms 17.0.1 and 17.5.2 serve.
+ * Forms 17.0.1 and 17.5.2 serve. Forms 19.0.0-rc1's spec has every endpoint
+ * below, so the 19 column is 19.0.0 (prereleases compare as 19.0.0).
  */
 
 import {
@@ -27,30 +28,30 @@ import {
 /** The first Umbraco Forms version with each endpoint group, per major. */
 export const FORMS_FEATURE_MIN_VERSIONS = {
   /** GET /tree/{form,data-source,prevalue-source}/ancestors. */
-  treeAncestors: { 17: "17.1.0", 18: "18.0.0" },
+  treeAncestors: { 17: "17.1.0", 18: "18.0.0", 19: "19.0.0" },
   /** GET /form/search. */
-  formSearch: { 17: "17.2.0", 18: "18.0.0" },
+  formSearch: { 17: "17.2.0", 18: "18.0.0", 19: "19.0.0" },
   /** GET /form/are-referenced, /form/{id}/referenced-by and /form/{id}/referenced-descendants. */
-  formReferences: { 17: "17.2.0", 18: "18.0.0" },
+  formReferences: { 17: "17.2.0", 18: "18.0.0", 19: "19.0.0" },
   /** GET /form/collection. */
-  formCollection: { 17: "17.3.0", 18: "18.0.0" },
+  formCollection: { 17: "17.3.0", 18: "18.0.0", 19: "19.0.0" },
   /** POST /analytics/*. */
-  analytics: { 17: "17.3.0", 18: "18.0.0" },
+  analytics: { 17: "17.3.0", 18: "18.0.0", 19: "19.0.0" },
   /** GET /prevalue-source/{id}/text-file/{fileName}. */
-  prevalueSourceTextFile: { 17: "17.4.0", 18: "18.0.0" },
+  prevalueSourceTextFile: { 17: "17.4.0", 18: "18.0.0", 19: "19.0.0" },
   /** GET /member/linkable-properties and /member/{memberKey}/form-summaries. */
-  memberForms: { 17: "17.5.0", 18: "18.1.0" },
+  memberForms: { 17: "17.5.0", 18: "18.1.0", 19: "19.0.0" },
   /**
    * PUT /{form,folder}/{id}/restore, DELETE /{form,folder}/{id}/permanent,
    * GET /{form,folder}/{id}/original-parent, GET /tree/recycle-bin/* and DELETE /recycle-bin/empty.
    */
-  recycleBin: { 17: "17.6.0", 18: "18.2.0" },
+  recycleBin: { 17: "17.6.0", 18: "18.2.0", 19: "19.0.0" },
   /** GET /form/{id}/version, GET /form/version/{versionId}, POST .../rollback and PUT .../prevent-cleanup. */
-  formVersions: { 17: "17.6.0", 18: "18.2.0" },
+  formVersions: { 17: "17.6.0", 18: "18.2.0", 19: "19.0.0" },
   /** GET /form/{id}/audit-log. */
-  formAuditLog: { 17: "17.6.0", 18: "18.2.0" },
+  formAuditLog: { 17: "17.6.0", 18: "18.2.0", 19: "19.0.0" },
   /** POST /form/{formId}/record and DELETE /form/{formId}/record/{recordId}. */
-  recordWrite: { 17: "17.6.0", 18: "18.2.0" },
+  recordWrite: { 17: "17.6.0", 18: "18.2.0", 19: "19.0.0" },
 } as const satisfies Record<string, Record<number, string>>;
 
 export type FormsFeature = keyof typeof FORMS_FEATURE_MIN_VERSIONS;

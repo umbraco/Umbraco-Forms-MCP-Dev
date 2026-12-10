@@ -2,12 +2,119 @@
 
 exports[`query-analytics-submissions-hourly should return a submissions-by-hour breakdown using default metrics and dimensions 1`] = `
 {
-  "content": [
-    {
-      "text": "{"status":500,"title":"Internal Server Error"}",
-      "type": "text",
-    },
-  ],
-  "isError": true,
+  "content": [],
+  "structuredContent": {
+    "columns": [
+      "hour",
+      "entries",
+    ],
+    "compare": null,
+    "currentPage": 1,
+    "fromRow": 1,
+    "rows": [
+      {
+        "entries": 0,
+        "hour": "00:00",
+      },
+      {
+        "entries": 0,
+        "hour": "01:00",
+      },
+      {
+        "entries": 0,
+        "hour": "02:00",
+      },
+      {
+        "entries": 0,
+        "hour": "03:00",
+      },
+      {
+        "entries": 0,
+        "hour": "04:00",
+      },
+      {
+        "entries": 0,
+        "hour": "05:00",
+      },
+      {
+        "entries": 0,
+        "hour": "06:00",
+      },
+      {
+        "entries": 0,
+        "hour": "07:00",
+      },
+      {
+        "entries": 0,
+        "hour": "08:00",
+      },
+      {
+        "entries": 0,
+        "hour": "09:00",
+      },
+      {
+        "entries": 0,
+        "hour": "10:00",
+      },
+      {
+        "entries": 0,
+        "hour": "11:00",
+      },
+      {
+        "entries": 0,
+        "hour": "12:00",
+      },
+      {
+        "entries": 0,
+        "hour": "13:00",
+      },
+      {
+        "entries": 0,
+        "hour": "14:00",
+      },
+      {
+        "entries": 0,
+        "hour": "15:00",
+      },
+      {
+        "entries": 0,
+        "hour": "16:00",
+      },
+      {
+        "entries": 0,
+        "hour": "17:00",
+      },
+      {
+        "entries": 0,
+        "hour": "18:00",
+      },
+      {
+        "entries": 0,
+        "hour": "19:00",
+      },
+      {
+        "entries": 0,
+        "hour": "20:00",
+      },
+      {
+        "entries": 0,
+        "hour": "21:00",
+      },
+      {
+        "entries": 0,
+        "hour": "22:00",
+      },
+      {
+        "entries": 0,
+        "hour": "23:00",
+      },
+    ],
+    "rowsPerPage": 1000,
+    "toRow": 24,
+    "totalPages": 1,
+    "totalRows": 24,
+    "totals": null,
+    "uniqueMembers": 0,
+  },
 }
 `;

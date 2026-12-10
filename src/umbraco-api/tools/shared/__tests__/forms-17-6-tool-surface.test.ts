@@ -43,9 +43,9 @@ describe("Forms 17.6 / 18.2 tool surface", () => {
     expect(source).toContain(`withFormsFeature("${feature}",`);
   });
 
-  it("gates the new features at 17.6.0 and 18.2.0", () => {
+  it("gates the new features at 17.6.0 and 18.2.0 (and 19.0.0 on the 19 line)", () => {
     for (const feature of ["recycleBin", "formVersions", "formAuditLog", "recordWrite"] as const) {
-      expect(FORMS_FEATURE_MIN_VERSIONS[feature]).toEqual({ 17: "17.6.0", 18: "18.2.0" });
+      expect(FORMS_FEATURE_MIN_VERSIONS[feature]).toEqual({ 17: "17.6.0", 18: "18.2.0", 19: "19.0.0" });
     }
   });
 
