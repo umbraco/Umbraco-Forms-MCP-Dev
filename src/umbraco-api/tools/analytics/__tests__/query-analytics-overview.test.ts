@@ -37,4 +37,31 @@ describe("query-analytics-overview", () => {
 
     expect(createSnapshotResult(result)).toMatchSnapshot();
   });
+
+  it("should query without dates: the default window stays inside the server's 1095-day limit", async () => {
+    const context = createMockRequestHandlerExtra();
+
+    const result = await queryAnalyticsOverviewTool.handler(
+      {
+        formId: undefined,
+        filter: undefined,
+        startDate: undefined,
+        endDate: undefined,
+        timeZone: undefined,
+        sort: undefined,
+        metrics: ["entries", "retentionDaysSubmitted"],
+        dimensions: ["formName"],
+        ascending: true,
+        page: 1,
+        pageSize: 50,
+        includeSubpages: true,
+      },
+      context,
+    );
+
+    expect(result.isError).toBeFalsy();
+    expect((result.structuredContent as { columns: string[] }).columns).toEqual(
+      expect.arrayContaining(["entries", "retentionDaysSubmitted"]),
+    );
+  });
 });

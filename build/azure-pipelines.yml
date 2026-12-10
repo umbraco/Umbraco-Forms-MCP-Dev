@@ -91,7 +91,7 @@ stages:
       parameters:
         sbom_nuget: false
         sbom_npm_paths: ['.']
-        sbom_version_from: package.json # v<major> of package.json, e.g. 18.2.1-beta.3 -> v18
+        sbom_version_from: package.json # v<major> of package.json, e.g. 19.0.0-beta.1 -> v19
 
 - stage: Deploy_Prerelease
   displayName: Prerelease (MyGet)

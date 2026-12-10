@@ -2,7 +2,7 @@
  * Delete Folder Tool
  *
  * Deletes an Umbraco Forms folder by ID: moves it, with its contents, to the
- * recycle bin on Umbraco Forms 18.2+, deletes it permanently on earlier releases.
+ * recycle bin on Umbraco Forms 19.0+, deletes it permanently on earlier releases.
  */
 
 import {
@@ -23,7 +23,7 @@ const inputSchema = {
 const DeleteFolderTool: ToolDefinition<typeof inputSchema> = {
   name: "delete-folder",
   description:
-    "Deletes a Forms folder by ID. On Umbraco Forms 18.2 and later the folder, and every " +
+    "Deletes a Forms folder by ID. On Umbraco Forms 19.0 and later the folder, and every " +
     "form and folder inside it, is moved to the Forms recycle bin, from where restore-folder " +
     "brings it back and delete-folder-permanently removes it for good. Earlier releases " +
     "delete it permanently, and the folder " +

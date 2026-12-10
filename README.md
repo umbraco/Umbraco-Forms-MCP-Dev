@@ -7,8 +7,9 @@ submissions, query analytics, and submit entries — 118 tools across 25 collect
 Built on [`@umbraco-cms/mcp-server-sdk`](https://www.npmjs.com/package/@umbraco-cms/mcp-server-sdk).
 
 > **Renamed:** this package was previously published as `@umbraco-forms/mcp-dev`. If your MCP
-> client config still names it, change it to `@umbraco-forms/mcp` (Umbraco 18) or
-> `@umbraco-forms/mcp@lts-17` (Umbraco 17). The command (`forms-mcp-server`) is unchanged.
+> client config still names it, change it to `@umbraco-forms/mcp` (Umbraco 19),
+> `@umbraco-forms/mcp@sts-18` (Umbraco 18) or `@umbraco-forms/mcp@lts-17` (Umbraco 17). The command
+> (`forms-mcp-server`) is unchanged.
 
 ## Requirements
 
@@ -16,7 +17,7 @@ Built on [`@umbraco-cms/mcp-server-sdk`](https://www.npmjs.com/package/@umbraco-
 - An **Umbraco instance with Umbraco Forms installed**, reachable over HTTP(S)
 - An **API user** on that instance (see below)
 
-This version targets **Umbraco 18** with Umbraco Forms 18.x. Connecting to a different major
+This version targets **Umbraco 19** with Umbraco Forms 19.x. Connecting to a different major
 version warns and blocks the first tool call; set `UMBRACO_EXPECTED_MAJOR` to override if you know
 what you're doing.
 
@@ -24,29 +25,36 @@ what you're doing.
 
 | Umbraco | Umbraco Forms | Package |
 |---------|---------------|---------|
-| **18** | **18.x** | **`@umbraco-forms/mcp`** |
+| **19** | **19.x** | **`@umbraco-forms/mcp`** |
+| 18 | 18.x | `@umbraco-forms/mcp@sts-18` |
 | 17 | 17.x | `@umbraco-forms/mcp@lts-17` |
 
 Install the version that matches your site's Umbraco major — the API client and the version check
 differ between them.
 
+`latest` is the Umbraco 19 line. The Umbraco 18 line is published under its own `sts-18` dist-tags
+(Umbraco 18 is a short-term support release); install `@sts-18`.
 The Umbraco 17 line is published under the `lts-17` dist-tag, so it never takes over `latest`.
 
-Every Umbraco Forms release on the matching major works. Some endpoints arrived partway through a
-line, at a different minor on each major; on an older release the tools that need them fail with a
-message naming the version they need, and the rest are unaffected:
+Every Umbraco Forms 19.x release works (checked against 19.0.0-rc1, which has every endpoint
+below). On the 17 and 18 lines some arrived partway through, at a different minor on each major; on
+an older release the tools that need them fail with a message naming the version they need, and
+the rest are unaffected:
 
-| Tools | Forms 18.x | Forms 17.x |
-|-------|------------|------------|
-| The nine `recycle-bin` tools, `list-form-versions`, `get-form-version`, `rollback-form-version`, `set-form-version-prevent-cleanup`, `get-form-audit-log`, `create-record`, `delete-record` | 18.2+ | 17.6+ |
-| `get-member-linkable-properties`, `get-member-form-summaries` | 18.1+ | 17.5+ |
-| `get-prevalue-source-text-file` | 18.0+ | 17.4+ |
-| `list-forms` (use `list-all-forms` before 17.3), the six `query-analytics-*` tools | 18.0+ | 17.3+ |
-| `search-forms`, `get-forms-are-referenced`, `get-form-referenced-by`, `get-form-referenced-descendants` | 18.0+ | 17.2+ |
-| `get-form-tree-ancestors`, `get-data-source-ancestors`, `get-prevalue-source-ancestors` | 18.0+ | 17.1+ |
+| Tools | Forms 19.x | Forms 18.x | Forms 17.x |
+|-------|------------|------------|------------|
+| The nine `recycle-bin` tools, `list-form-versions`, `get-form-version`, `rollback-form-version`, `set-form-version-prevent-cleanup`, `get-form-audit-log`, `create-record`, `delete-record` | 19.0+ | 18.2+ | 17.6+ |
+| `get-member-linkable-properties`, `get-member-form-summaries` | 19.0+ | 18.1+ | 17.5+ |
+| `get-prevalue-source-text-file` | 19.0+ | 18.0+ | 17.4+ |
+| `list-forms` (use `list-all-forms` before 17.3), the six `query-analytics-*` tools | 19.0+ | 18.0+ | 17.3+ |
+| `search-forms`, `get-forms-are-referenced`, `get-form-referenced-by`, `get-form-referenced-descendants` | 19.0+ | 18.0+ | 17.2+ |
+| `get-form-tree-ancestors`, `get-data-source-ancestors`, `get-prevalue-source-ancestors` | 19.0+ | 18.0+ | 17.1+ |
 
-From Forms 18.2, `delete-form` and `delete-folder` move items to the Forms recycle bin instead of
+On Forms 19, `delete-form` and `delete-folder` move items to the Forms recycle bin instead of
 deleting them; the `recycle-bin` tools restore them or delete them for good.
+
+Forms 19's analytics reject a date range longer than 1095 days, so the `query-analytics-*` tools
+default to the 1095 days up to the end date (or now) when no start date is given.
 
 ## 1. Create an API user in Umbraco
 
@@ -251,7 +259,7 @@ Full details in Umbraco's [Headless/AJAX Forms docs](https://docs.umbraco.com/um
 ## Umbraco CMS tools
 
 By default this server also chains to [`@umbraco-cms/mcp-dev`](https://www.npmjs.com/package/@umbraco-cms/mcp-dev)
-(`@18` on this line, the CMS MCP's Umbraco 18 releases), exposing CMS tools (documents, media, members) alongside the Forms ones, prefixed `cms--`
+(`@19` on this line), exposing CMS tools (documents, media, members) alongside the Forms ones, prefixed `cms--`
 (e.g. `cms--get-document`). It reuses the same credentials.
 
 Set `DISABLE_MCP_CHAINING=true` to turn this off and run Forms tools only.
@@ -271,7 +279,7 @@ does over stdio.
 |---------|--------------|
 | `401` on every tool | Wrong `UMBRACO_CLIENT_ID` / `UMBRACO_CLIENT_SECRET`, or the API user lacks permissions |
 | Self-signed certificate errors | Local HTTPS instance — set `NODE_TLS_REJECT_UNAUTHORIZED=0` |
-| Version mismatch warning, first tool call blocked | Instance isn't Umbraco 18 — use `@umbraco-forms/mcp@lts-17` for Umbraco 17, or set `UMBRACO_EXPECTED_MAJOR` |
+| Version mismatch warning, first tool call blocked | Instance isn't Umbraco 19 — use `@umbraco-forms/mcp@sts-18` for Umbraco 18 or `@umbraco-forms/mcp@lts-17` for Umbraco 17, or set `UMBRACO_EXPECTED_MAJOR` |
 | A tool says it needs a newer Umbraco Forms | The endpoint arrived later in the line — see the table under [Requirements](#which-version-for-which-umbraco) |
 | `403` from the Delivery API tools | `UMBRACO_FORMS_API_KEY` missing or not matching `FormsApiKey`, or `EnableAntiForgeryTokenForFormsApi` is still `true` |
 | `404` from the Delivery API for a form that exists | `EnableFormsApi` isn't `true`, or the site wasn't restarted |

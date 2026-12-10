@@ -47,7 +47,7 @@ const mockCmsServer: McpServerConfig = {
 const realCmsServer: McpServerConfig = {
   name: "cms",
   command: "npx",
-  args: ["-y", "@umbraco-cms/mcp-dev@18"],
+  args: ["-y", "@umbraco-cms/mcp-dev@19"],
   env: {
     UMBRACO_BASE_URL: process.env.UMBRACO_BASE_URL || "http://localhost:44391",
     UMBRACO_CLIENT_ID: process.env.UMBRACO_CLIENT_ID || "",
