@@ -11,20 +11,21 @@ and published to npm. User-facing docs are in `README.md`; repo setup is in `CON
 
 | Umbraco | Branches | Package version | npm dist-tags |
 |---------|----------|-----------------|---------------|
-| **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.x** | **`latest`, `beta`** |
-| 18 | `main` (releases), `dev` (integration) | 18.x | `sts-18`, `sts-18-beta` |
+| **19** | **`main` (releases), `dev` (integration)** | **19.x** | **`latest`, `beta`** |
+| 18 | `v18/main` (releases), `v18/dev` (integration) | 18.x | `sts-18`, `sts-18-beta` |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x | `lts-17`, `lts-17-beta` |
 
 This is the Umbraco 19 line: Umbraco 19 + Umbraco Forms 19.x, generated from Forms 19's
 `/umbraco/openapi/forms-management.json` (the same path as on 18). The pipeline picks the npm
 dist-tag from the version suffix, so stable 19.x releases publish under `latest` and prereleases
-under `beta`/`rc`. The Umbraco 18 line (`main`) publishes under `sts-18*` dist-tags with
+under `beta`/`rc`. The Umbraco 18 line (`v18/main`) publishes under `sts-18*` dist-tags with
 `--latest=false`, as `v17/main` does under `lts-17*`, so it never takes `latest` back. The chained
 CMS MCP is `@umbraco-cms/mcp-dev@19`. The demo site is Umbraco 19.0.0, Forms
 19.0.0 and Clean 19.0.0-rc04 (no stable Clean 19 yet) on `net11.0` (.NET 11 SDK; CI uses
-`11.0.x`), on its own database (e.g. `FormsMcpDbV19`, set locally). `main`/`dev` are the Umbraco 18
-line. The v17 line is generated from Umbraco 17's Swashbuckle spec
-(`/umbraco/swagger/forms-management/swagger.json`) and its `CLAUDE.md` lists what differs; Umbraco 17 work never merges into `main`/`dev`. The SDK
+`11.0.x`), on its own database (e.g. `FormsMcpDbV19`, set locally). The Umbraco 18 line is on
+`v18/*`. The v17 line is generated from Umbraco 17's Swashbuckle spec
+(`/umbraco/swagger/forms-management/swagger.json`) and its `CLAUDE.md` lists what differs. Umbraco
+18 and 17 work never merges into `main`/`dev`. The SDK
 packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.1.x`),
 which must also be the one the chained `@umbraco-cms/mcp-dev` depends on (see Hosted Worker).
 
@@ -72,16 +73,14 @@ release that has it (the Management API controllers and models of each `release-
 
 ## Gitflow
 
-- `dev` - integration branch of the Umbraco 18 line; its feature branches merge here
-- `main` - release branch of the Umbraco 18 line, only merged from `dev`
+- `dev` - integration branch of the Umbraco 19 line; all feature branches merge here
+- `main` - release branch of the Umbraco 19 line, only merged from `dev`
 - Feature branches: `feature/<name>`, `fix/<name>`, `chore/<name>`, `docs/<name>`
-- `v17/dev` / `v17/main` - a second, parallel branch pair with the same relationship as
-  `dev`/`main`, tracking the Umbraco 17 line instead of the Umbraco 18 line that
-  `dev`/`main` track. Feature branches: `v17/feature/<name>` (and `v17/fix/`, `v17/chore/`, …).
-  Releases on this line are cut from `v17/dev` into `v17/main`, never from `dev`.
-- `v19/dev` / `v19/main` - this branch pair, the Umbraco 19 line, with the same relationship.
-  Feature branches: `v19/feature/<name>` (and `v19/fix/`, `v19/chore/`, …). Releases are cut from
-  `v19/dev` into `v19/main`.
+- `v18/dev` / `v18/main` - a parallel branch pair with the same relationship as `dev`/`main`,
+  tracking the Umbraco 18 (STS) line. Feature branches: `v18/feature/<name>` (and `v18/fix/`,
+  `v18/chore/`, …). Releases on this line are cut from `v18/dev` into `v18/main`, never from `dev`.
+- `v17/dev` / `v17/main` - the same again for the Umbraco 17 (LTS) line, with `v17/` feature
+  branches. Releases are cut from `v17/dev` into `v17/main`, never from `dev`.
 
 ## Release process
 

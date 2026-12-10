@@ -8,7 +8,7 @@ Built on [`@umbraco-cms/mcp-server-sdk`](https://www.npmjs.com/package/@umbraco-
 
 > **Renamed:** this package was previously published as `@umbraco-forms/mcp-dev`. If your MCP
 > client config still names it, change it to `@umbraco-forms/mcp` (Umbraco 19),
-> `@umbraco-forms/mcp@18` (Umbraco 18) or `@umbraco-forms/mcp@lts-17` (Umbraco 17). The command
+> `@umbraco-forms/mcp@sts-18` (Umbraco 18) or `@umbraco-forms/mcp@lts-17` (Umbraco 17). The command
 > (`forms-mcp-server`) is unchanged.
 
 ## Requirements
@@ -26,13 +26,14 @@ what you're doing.
 | Umbraco | Umbraco Forms | Package |
 |---------|---------------|---------|
 | **19** | **19.x** | **`@umbraco-forms/mcp`** |
-| 18 | 18.x | `@umbraco-forms/mcp@18` |
+| 18 | 18.x | `@umbraco-forms/mcp@sts-18` |
 | 17 | 17.x | `@umbraco-forms/mcp@lts-17` |
 
 Install the version that matches your site's Umbraco major — the API client and the version check
 differ between them.
 
-`latest` is the Umbraco 19 line. For Umbraco 18, install `@18`, which resolves to the newest 18.x.
+`latest` is the Umbraco 19 line. The Umbraco 18 line is published under its own `sts-18` dist-tags
+(Umbraco 18 is a short-term support release); install `@sts-18`.
 The Umbraco 17 line is published under the `lts-17` dist-tag, so it never takes over `latest`.
 
 Every Umbraco Forms 19.x release works (checked against 19.0.0-rc1, which has every endpoint
@@ -278,7 +279,7 @@ does over stdio.
 |---------|--------------|
 | `401` on every tool | Wrong `UMBRACO_CLIENT_ID` / `UMBRACO_CLIENT_SECRET`, or the API user lacks permissions |
 | Self-signed certificate errors | Local HTTPS instance — set `NODE_TLS_REJECT_UNAUTHORIZED=0` |
-| Version mismatch warning, first tool call blocked | Instance isn't Umbraco 19 — use `@umbraco-forms/mcp` 18.x for Umbraco 18 or `@umbraco-forms/mcp@lts-17` for Umbraco 17, or set `UMBRACO_EXPECTED_MAJOR` |
+| Version mismatch warning, first tool call blocked | Instance isn't Umbraco 19 — use `@umbraco-forms/mcp@sts-18` for Umbraco 18 or `@umbraco-forms/mcp@lts-17` for Umbraco 17, or set `UMBRACO_EXPECTED_MAJOR` |
 | A tool says it needs a newer Umbraco Forms | The endpoint arrived later in the line — see the table under [Requirements](#which-version-for-which-umbraco) |
 | `403` from the Delivery API tools | `UMBRACO_FORMS_API_KEY` missing or not matching `FormsApiKey`, or `EnableAntiForgeryTokenForFormsApi` is still `true` |
 | `404` from the Delivery API for a form that exists | `EnableFormsApi` isn't `true`, or the site wasn't restarted |
