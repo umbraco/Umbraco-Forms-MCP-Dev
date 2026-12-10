@@ -20,9 +20,8 @@ This is the Umbraco 19 line: Umbraco 19 + Umbraco Forms 19.x, generated from For
 yet, so versions are `19.0.0-beta.x`; the pipeline picks the npm dist-tag from the version suffix, so
 they publish under `beta` and never move `latest` (the Umbraco 18 line). Before a stable 19.x is
 published (it would take `latest`), `main` has to move to `lts-18*` dist-tags and `--latest=false`,
-as `v17/main` did. The chained CMS MCP is `@umbraco-cms/mcp-dev@^19.0.0-beta.3`: a bare `@19`
-doesn't resolve while only 19.x prereleases exist. The demo site is Umbraco 19.0.0-rc2, Forms
-19.0.0-rc1 and Clean 19.0.0-rc04 on `net11.0` (.NET 11 SDK; CI uses `11.0.x`), on its own database
+as `v17/main` did. The chained CMS MCP is `@umbraco-cms/mcp-dev@19`. The demo site is Umbraco
+19.0.0-rc2, Forms 19.0.0-rc1 and Clean 19.0.0-rc04 on `net11.0` (.NET 11 SDK; CI uses `11.0.x`), on its own database
 (e.g. `FormsMcpDbV19`, set locally). `main`/`dev` are the Umbraco 18 line. The v17 line is
 generated from Umbraco 17's Swashbuckle spec (`/umbraco/swagger/forms-management/swagger.json`)
 and its `CLAUDE.md` lists what differs; Umbraco 17 work never merges into `main`/`dev`. The SDK
@@ -377,7 +376,7 @@ The Cloudflare Worker entry point for hosted deployment. Key configuration:
 
 ### CMS chaining
 
-stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@^19.0.0-beta.3` subprocess (`config/mcp-servers.ts`); a
+stdio chains the CMS MCP as an `npx @umbraco-cms/mcp-dev@19` subprocess (`config/mcp-servers.ts`); a
 Worker can't spawn one, so `worker.ts` chains `@umbraco-cms/mcp-dev` **in-process** with
 `registerChainedTools` from `@umbraco-cms/mcp-hosted`. Same `cms--` prefix, and admin
 readonly/mode/slice settings apply to them too.
