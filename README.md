@@ -7,8 +7,8 @@ submissions, query analytics, and submit entries — 118 tools across 25 collect
 Built on [`@umbraco-cms/mcp-server-sdk`](https://www.npmjs.com/package/@umbraco-cms/mcp-server-sdk).
 
 > **Renamed:** this package was previously published as `@umbraco-forms/mcp-dev`. If your MCP
-> client config still names it, change it to `@umbraco-forms/mcp@beta` (Umbraco 19),
-> `@umbraco-forms/mcp` (Umbraco 18) or `@umbraco-forms/mcp@lts-17` (Umbraco 17). The command
+> client config still names it, change it to `@umbraco-forms/mcp` (Umbraco 19),
+> `@umbraco-forms/mcp@18` (Umbraco 18) or `@umbraco-forms/mcp@lts-17` (Umbraco 17). The command
 > (`forms-mcp-server`) is unchanged.
 
 ## Requirements
@@ -25,17 +25,15 @@ what you're doing.
 
 | Umbraco | Umbraco Forms | Package |
 |---------|---------------|---------|
-| **19** | **19.x** | **`@umbraco-forms/mcp@beta`** (19.0.0-beta.x, prerelease) |
-| 18 | 18.x | `@umbraco-forms/mcp` |
+| **19** | **19.x** | **`@umbraco-forms/mcp`** |
+| 18 | 18.x | `@umbraco-forms/mcp@18` |
 | 17 | 17.x | `@umbraco-forms/mcp@lts-17` |
 
 Install the version that matches your site's Umbraco major — the API client and the version check
 differ between them.
 
-Umbraco 19 isn't released as stable yet, so the Umbraco 19 line is published as `19.0.0-beta.x`
-under the `beta` dist-tag; `latest` stays on the Umbraco 18 line until 19 is stable. Install
-`@beta` for Umbraco 19. The Umbraco 17 line is published under the `lts-17` dist-tag, so it never
-takes over `latest`.
+`latest` is the Umbraco 19 line. For Umbraco 18, install `@18`, which resolves to the newest 18.x.
+The Umbraco 17 line is published under the `lts-17` dist-tag, so it never takes over `latest`.
 
 Every Umbraco Forms 19.x release works (checked against 19.0.0-rc1, which has every endpoint
 below). On the 17 and 18 lines some arrived partway through, at a different minor on each major; on
@@ -79,7 +77,7 @@ Add to your `.mcp.json` (or `claude_desktop_config.json`):
   "mcpServers": {
     "umbraco-forms": {
       "command": "npx",
-      "args": ["-y", "@umbraco-forms/mcp@beta"],
+      "args": ["-y", "@umbraco-forms/mcp"],
       "env": {
         "UMBRACO_BASE_URL": "https://your-site.example.com",
         "UMBRACO_CLIENT_ID": "your-client-id",
@@ -100,7 +98,7 @@ The server speaks MCP over stdio. Run it however your client spawns servers:
 UMBRACO_BASE_URL=https://your-site.example.com \
 UMBRACO_CLIENT_ID=your-client-id \
 UMBRACO_CLIENT_SECRET=your-client-secret \
-npx -y @umbraco-forms/mcp@beta
+npx -y @umbraco-forms/mcp
 ```
 
 ### Local Umbraco with a self-signed certificate
@@ -114,14 +112,14 @@ Without wiring up a client:
 
 ```bash
 # List every tool this server exposes
-npx -y @umbraco-forms/mcp@beta --list-tools
+npx -y @umbraco-forms/mcp --list-tools
 
 # Show resolved configuration and where each value came from
-npx -y @umbraco-forms/mcp@beta --debug-config
+npx -y @umbraco-forms/mcp --debug-config
 
 # Call a tool directly
 UMBRACO_BASE_URL=... UMBRACO_CLIENT_ID=... UMBRACO_CLIENT_SECRET=... \
-  npx -y @umbraco-forms/mcp@beta --call list-forms --call-args '{}'
+  npx -y @umbraco-forms/mcp --call list-forms --call-args '{}'
 ```
 
 `--describe-tool <name>` prints a single tool's full input schema.
@@ -260,7 +258,7 @@ Full details in Umbraco's [Headless/AJAX Forms docs](https://docs.umbraco.com/um
 ## Umbraco CMS tools
 
 By default this server also chains to [`@umbraco-cms/mcp-dev`](https://www.npmjs.com/package/@umbraco-cms/mcp-dev)
-(`@^19.0.0-beta.3` on this line, the CMS MCP's Umbraco 19 prereleases), exposing CMS tools (documents, media, members) alongside the Forms ones, prefixed `cms--`
+(`@19` on this line), exposing CMS tools (documents, media, members) alongside the Forms ones, prefixed `cms--`
 (e.g. `cms--get-document`). It reuses the same credentials.
 
 Set `DISABLE_MCP_CHAINING=true` to turn this off and run Forms tools only.
