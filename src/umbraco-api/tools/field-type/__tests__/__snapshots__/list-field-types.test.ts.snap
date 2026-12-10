@@ -88,7 +88,7 @@ exports[`list-field-types should list built-in field types 1`] = `
               "url",
               "week",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
           {
             "alias": "AutocompleteAttribute",
@@ -537,7 +537,7 @@ exports[`list-field-types should list built-in field types 1`] = `
               "Horizontal",
               "Vertical",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
           {
             "alias": "DefaultValue",
@@ -750,7 +750,7 @@ exports[`list-field-types should list built-in field types 1`] = `
               "Horizontal",
               "Vertical",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
           {
             "alias": "DefaultValue",
@@ -815,7 +815,7 @@ exports[`list-field-types should list built-in field types 1`] = `
               "h5",
               "h6",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
           {
             "alias": "Caption",
@@ -984,7 +984,7 @@ exports[`list-field-types should list built-in field types 1`] = `
               "light",
               "dark",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
           {
             "alias": "Size",
@@ -998,7 +998,7 @@ exports[`list-field-types should list built-in field types 1`] = `
               "normal",
               "compact",
             ],
-            "view": "Umb.PropertyEditorUi.Dropdown",
+            "view": "Umb.PropertyEditorUi.Dropdown.Single",
           },
           {
             "alias": "ErrorMessage",

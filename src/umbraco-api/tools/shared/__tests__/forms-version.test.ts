@@ -9,11 +9,13 @@
 
 import { UmbracoApiError, initializeUmbracoFetch } from "@umbraco-cms/mcp-server-sdk";
 import {
+  FORMS_FEATURE_MIN_VERSIONS,
   formsVersionSupports,
   getFormsVersion,
   isMissingEndpointError,
   minimumFormsVersion,
   withFormsFeature,
+  type FormsFeature,
 } from "../forms-version.js";
 
 describe("formsVersionSupports", () => {
@@ -52,8 +54,16 @@ describe("formsVersionSupports", () => {
     expect(formsVersionSupports("formCollection", "17.2.0-rc2")).toBe(false);
   });
 
+  it("should have every endpoint from 19.0 on the 19.x line, prereleases included", () => {
+    for (const feature of Object.keys(FORMS_FEATURE_MIN_VERSIONS) as FormsFeature[]) {
+      expect(formsVersionSupports(feature, "19.0.0-rc1")).toBe(true);
+      expect(formsVersionSupports(feature, "19.0.0")).toBe(true);
+      expect(minimumFormsVersion(feature, "19.0.0-rc1")).toBe("19.0");
+    }
+  });
+
   it("should treat majors outside the table by which side of it they fall", () => {
-    expect(formsVersionSupports("memberForms", "19.0.0")).toBe(true);
+    expect(formsVersionSupports("memberForms", "20.0.0")).toBe(true);
     expect(formsVersionSupports("memberForms", "16.9.0")).toBe(false);
   });
 
@@ -72,6 +82,7 @@ describe("minimumFormsVersion", () => {
 
   it("should return undefined for a major outside the table or an unreadable version", () => {
     expect(minimumFormsVersion("analytics", "16.5.0")).toBeUndefined();
+    expect(minimumFormsVersion("analytics", "20.0.0")).toBeUndefined();
     expect(minimumFormsVersion("analytics", undefined)).toBeUndefined();
   });
 });

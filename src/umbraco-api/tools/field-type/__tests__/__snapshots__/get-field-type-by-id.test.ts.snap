@@ -86,7 +86,7 @@ exports[`get-field-type-by-id should return a field type by id 1`] = `
           "url",
           "week",
         ],
-        "view": "Umb.PropertyEditorUi.Dropdown",
+        "view": "Umb.PropertyEditorUi.Dropdown.Single",
       },
       {
         "alias": "AutocompleteAttribute",
