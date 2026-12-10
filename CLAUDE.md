@@ -11,20 +11,20 @@ and published to npm. User-facing docs are in `README.md`; repo setup is in `CON
 
 | Umbraco | Branches | Package version | npm dist-tags |
 |---------|----------|-----------------|---------------|
-| **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.0.0-beta.x** | **`beta`** |
-| 18 | `main` (releases), `dev` (integration) | 18.x | `latest`, `beta` |
+| **19** | **`v19/main` (releases), `v19/dev` (integration)** | **19.x** | **`latest`, `beta`** |
+| 18 | `main` (releases), `dev` (integration) | 18.x | `lts-18`, `lts-18-beta` |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x | `lts-17`, `lts-17-beta` |
 
 This is the Umbraco 19 line: Umbraco 19 + Umbraco Forms 19.x, generated from Forms 19's
-`/umbraco/openapi/forms-management.json` (the same path as on 18). Umbraco 19 has no stable release
-yet, so versions are `19.0.0-beta.x`; the pipeline picks the npm dist-tag from the version suffix, so
-they publish under `beta` and never move `latest` (the Umbraco 18 line). Before a stable 19.x is
-published (it would take `latest`), `main` has to move to `lts-18*` dist-tags and `--latest=false`,
-as `v17/main` did. The chained CMS MCP is `@umbraco-cms/mcp-dev@19`. The demo site is Umbraco
-19.0.0-rc2, Forms 19.0.0-rc1 and Clean 19.0.0-rc04 on `net11.0` (.NET 11 SDK; CI uses `11.0.x`), on its own database
-(e.g. `FormsMcpDbV19`, set locally). `main`/`dev` are the Umbraco 18 line. The v17 line is
-generated from Umbraco 17's Swashbuckle spec (`/umbraco/swagger/forms-management/swagger.json`)
-and its `CLAUDE.md` lists what differs; Umbraco 17 work never merges into `main`/`dev`. The SDK
+`/umbraco/openapi/forms-management.json` (the same path as on 18). The pipeline picks the npm
+dist-tag from the version suffix, so stable 19.x releases publish under `latest` and prereleases
+under `beta`/`rc`. The Umbraco 18 line (`main`) publishes under `lts-18*` dist-tags with
+`--latest=false`, as `v17/main` does under `lts-17*`, so it never takes `latest` back. The chained
+CMS MCP is `@umbraco-cms/mcp-dev@19`. The demo site is Umbraco 19.0.0, Forms
+19.0.0-rc1 and Clean 19.0.0-rc04 (no stable 19 of either yet) on `net11.0` (.NET 11 SDK; CI uses
+`11.0.x`), on its own database (e.g. `FormsMcpDbV19`, set locally). `main`/`dev` are the Umbraco 18
+line. The v17 line is generated from Umbraco 17's Swashbuckle spec
+(`/umbraco/swagger/forms-management/swagger.json`) and its `CLAUDE.md` lists what differs; Umbraco 17 work never merges into `main`/`dev`. The SDK
 packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.1.x`),
 which must also be the one the chained `@umbraco-cms/mcp-dev` depends on (see Hosted Worker).
 
@@ -399,7 +399,7 @@ the demo site plus
 drop the Inspector's proxy settings on the OAuth callback and never reconnect.
 
 - `@umbraco-cms/mcp-dev` is a **devDependency**: only the Worker bundle uses it, and wrangler builds
-  that from a checkout. Keep its major on this line's Umbraco major (`^19.0.0-beta.3` here, `^18` on `dev`, `^17` on `v17/dev`).
+  that from a checkout. Keep its major on this line's Umbraco major (`^19` here, `^18` on `dev`, `^17` on `v17/dev`).
 - It must share **one copy** of `@umbraco-cms/mcp-server-sdk` and `@umbraco-cms/mcp-hosted` with
   this package. The hosted library puts the signed-in user's token on its SDK client; a second,
   nested SDK copy under `mcp-dev` would send every CMS call without it. After bumping either,
