@@ -4,7 +4,7 @@
  *
  * The hosted worker chains mcp-dev in-process, so its CMS tools sit next to the
  * Forms tools (`cms--get-document`, …) — the hosted counterpart of the stdio
- * entry point's `npx @umbraco-cms/mcp-dev@18` subprocess (config/mcp-servers.ts).
+ * entry point's `npx @umbraco-cms/mcp-dev@19` subprocess (config/mcp-servers.ts).
  *
  * Importing the collections builds the input/output schemas of every mcp-dev
  * tool. In the hosted worker that would run during Worker startup, which

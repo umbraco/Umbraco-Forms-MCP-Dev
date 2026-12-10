@@ -3,7 +3,8 @@
  * should not have to supply.
  *
  * Each one is a constant (`entityType`, `indicator`, `pagingDetailsFormat`), a
- * value the server owns (`path`, `created`, `updated`, `nodeId`), an identifier
+ * value the server owns (`path`, `created`, `updated`, `nodeId`, `trashed`, which
+ * only the recycle-bin endpoints change), an identifier
  * that only has to be unique (`id`, `unique`), or a display default with an
  * obvious sensible value (`submitLabel`, `showValidationSummary`).
  *
@@ -42,4 +43,5 @@ export const SERVER_DERIVABLE_FORM_KEYS = [
   "pagingDetailsFormat",
   "pageCaptionFormat",
   "showSummaryPageOnMultiPageForms",
+  "trashed",
 ] as const;

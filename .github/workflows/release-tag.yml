@@ -1,4 +1,4 @@
-# Tag + GitHub Release when the version on `main` changes.
+# Tag + GitHub Release when the version on `main` (the Umbraco 19 line) changes.
 #
 # Idempotent: it computes v<version> from package.json and skips if that tag
 # already exists, so it only tags + releases when the version is actually

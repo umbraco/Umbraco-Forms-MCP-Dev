@@ -12,6 +12,7 @@ exports[`query-analytics-overview should return an analytics overview using defa
       "workflowErrors",
       "storeRecords",
     ],
+    "compare": null,
     "currentPage": 1,
     "fromRow": 1,
     "rows": [],
@@ -19,6 +20,7 @@ exports[`query-analytics-overview should return an analytics overview using defa
     "toRow": 0,
     "totalPages": 0,
     "totalRows": 0,
+    "totals": null,
     "uniqueMembers": 0,
   },
 }

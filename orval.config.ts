@@ -11,6 +11,7 @@ import {
   createUmbracoTargetMajorTransformer,
 } from "@umbraco-cms/mcp-server-sdk/orval";
 import { relaxMidLineFields } from "./src/umbraco-api/api/relax-mid-line-fields.js";
+import { relaxNullableUntypedArrays } from "./src/umbraco-api/api/relax-nullable-untyped-arrays.js";
 
 /**
  * Stamps the Umbraco major version this server targets into a generated
@@ -73,7 +74,7 @@ export default defineConfig({
         // effect of running at generation time. It is async (it may call the
         // instance); orval awaits input transformers, so returning the promise
         // is correct.
-        transformer: (spec) => stampTargetMajor(relaxMidLineFields(relaxUntypedArrays(spec))),
+        transformer: (spec) => stampTargetMajor(relaxMidLineFields(relaxUntypedArrays(relaxNullableUntypedArrays(spec)))),
       },
     },
     output: {
@@ -99,7 +100,7 @@ export default defineConfig({
       target: "https://localhost:44390/umbraco/openapi/forms-management.json",
       unsafeDisableValidation: true,
       override: {
-        transformer: (spec) => relaxMidLineFields(relaxUntypedArrays(spec)),
+        transformer: (spec) => relaxMidLineFields(relaxUntypedArrays(relaxNullableUntypedArrays(spec))),
       },
     },
     output: {

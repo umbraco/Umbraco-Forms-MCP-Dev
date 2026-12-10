@@ -33,7 +33,6 @@ export const METRIC_VALUES = [
   "workflowErrors",
   "workflowCount",
   "storeRecords",
-  "retentionDays",
   "isMultiPage",
   "sources",
   "pageId",
@@ -44,6 +43,9 @@ export const METRIC_VALUES = [
   "failures",
   "success",
   "uniqueMembers",
+  "retentionDaysSubmitted",
+  "retentionDaysApproved",
+  "retentionDaysRejected",
 ] as const satisfies readonly Metric[];
 
 /** `Dimension` values an LLM can pick from (excludes `UNDEFINED`). */
@@ -57,6 +59,8 @@ export const DIMENSION_VALUES = [
   "workflowName",
   "date",
   "hour",
+  "week",
+  "month",
 ] as const satisfies readonly Dimension[];
 
 /** `Column` values a result set can be sorted by (excludes `UNDEFINED`). */
@@ -67,7 +71,6 @@ export const COLUMN_VALUES = [
   "formId",
   "formName",
   "storeRecords",
-  "retentionDays",
   "isMultiPage",
   "sources",
   "pageId",
@@ -81,19 +84,26 @@ export const COLUMN_VALUES = [
   "date",
   "hour",
   "uniqueMembers",
+  "week",
+  "month",
+  "retentionDaysSubmitted",
+  "retentionDaysApproved",
+  "retentionDaysRejected",
 ] as const satisfies readonly Column[];
 
 /** Human-readable summary of metrics, for embedding in tool descriptions. */
 export const METRICS_SUMMARY =
   "entries (submission count), workflowErrors, workflowCount, storeRecords " +
-  "(whether entries are stored), retentionDays, isMultiPage, sources, pageId, " +
+  "(whether entries are stored), retentionDaysSubmitted/retentionDaysApproved/" +
+  "retentionDaysRejected (days records are kept), isMultiPage, sources, pageId, " +
   "pageName, workflowId, workflowName, triggered/success/failures (workflow " +
   "run outcomes), uniqueMembers";
 
 /** Human-readable summary of dimensions, for embedding in tool descriptions. */
 export const DIMENSIONS_SUMMARY =
   "formId, formName, pageId, pageName, pageUrl, workflowId, workflowName, " +
-  "date (calendar day), hour (hour of day)";
+  "date (calendar day), hour (hour of day), week, month (of the tools that list " +
+  "these, only query-analytics-submissions accepts week and month)";
 
 /**
  * Common fields shared by every analytics query tool. Metrics/dimensions
@@ -117,7 +127,7 @@ export const analyticsCommonInputShape = {
     .iso.datetime({ local: true, offset: true })
     .optional()
     .describe(
-      "Start of the date range (ISO 8601, e.g. '2026-08-01T00:00:00+02:00'). Omit to include all history.",
+      "Start of the date range (ISO 8601, e.g. '2026-08-01T00:00:00+02:00'). The range may span at most 1095 days. Omit for the 1095 days before endDate.",
     ),
   endDate: z
     .iso.datetime({ local: true, offset: true })
@@ -172,26 +182,30 @@ export type AnalyticsCommonInput = {
 /**
  * The API's `startDate`/`endDate` are typed as nullable in the generated
  * schema but are actually required at runtime — omitting them (sending
- * `null`) fails with "The StartDate/EndDate field is required." These
- * sentinels stand in for "all history" / "up to now" so the LLM-facing
- * fields can stay genuinely optional without the request failing.
+ * `null`) fails with "The StartDate/EndDate field is required." Umbraco
+ * Forms 19 also rejects a range longer than 1095 days ("Date range must not
+ * exceed 1095 days.", counted in whole days), so "all history" is no longer
+ * possible: an omitted end defaults to now and an omitted start to 1095 days
+ * before the end.
  */
-const DEFAULT_START_DATE = "0001-01-01T00:00:00Z";
+export const ANALYTICS_MAX_RANGE_DAYS = 1095;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Builds the `AnalyticsQueryGet` request body from the flat, LLM-facing
  * input, filling in defaults for fields the API requires but that this
- * tool treats as optional (see `DEFAULT_START_DATE` above), and `null`
+ * tool treats as optional (see `ANALYTICS_MAX_RANGE_DAYS` above), and `null`
  * for fields the API genuinely accepts as optional.
  */
 export function buildAnalyticsQueryPayload(
   input: AnalyticsCommonInput,
 ): AnalyticsQueryGet {
+  const endDate = input.endDate ?? new Date().toISOString();
   return {
     formId: input.formId ?? null,
     filter: input.filter ?? null,
-    startDate: input.startDate ?? DEFAULT_START_DATE,
-    endDate: input.endDate ?? new Date().toISOString(),
+    startDate: input.startDate ?? new Date(Date.parse(endDate) - ANALYTICS_MAX_RANGE_DAYS * DAY_MS).toISOString(),
+    endDate,
     timeZone: input.timeZone ?? null,
     metrics: input.metrics,
     dimensions: input.dimensions,
@@ -224,6 +238,14 @@ export const analyticsQueryResultSchema = z.object({
   fromRow: z.int(),
   toRow: z.int(),
   uniqueMembers: z.int(),
+  totals: z
+    .array(z.unknown())
+    .nullish()
+    .describe("Totals across all rows, when the server reports them (Umbraco Forms 19+); null otherwise."),
+  compare: z
+    .unknown()
+    .nullish()
+    .describe("Comparison-period result (Umbraco Forms 19+). Always null here: these tools don't request a comparison period."),
 });
 
 /** Zips `columns`/`rows` from the raw API result into `Record<column, value>` rows. */
