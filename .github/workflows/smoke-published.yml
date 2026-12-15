@@ -26,6 +26,7 @@ on:
   schedule:
     - cron: '30 6 * * *' # 06:30 UTC, after the 06:00 hosted health check has woken the Cloud test sites
   workflow_dispatch:
+  pull_request: # TEMPORARY: test the caller before merge. Remove before merging.
 
 permissions:
   contents: read
