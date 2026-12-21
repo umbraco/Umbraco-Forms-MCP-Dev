@@ -26,15 +26,15 @@ describe("FormSubmissionBuilder", () => {
     const design = builder.getDesign();
     expect(design.name).toBe(TEST_NAME);
 
-    const fields = (design.pages as any)[0].fieldSets[0].containers[0].fields;
-    const textField = fields.find((field: any) => field.alias === TEST_FIELD_ALIAS);
+    const fields = design.pages[0].fieldSets[0].containers[0].fields;
+    const textField = fields.find((field) => field.alias === TEST_FIELD_ALIAS);
 
     expect(textField).toBeDefined();
-    expect(textField.mandatory).toBe(false);
+    expect(textField!.mandatory).toBe(false);
 
     // The scaffold's built-in dataConsent field is left in place, but made
     // optional so an entry can be submitted without it.
-    expect(fields.every((field: any) => field.mandatory === false)).toBe(true);
+    expect(fields.every((field) => field.mandatory === false)).toBe(true);
 
     const found = await FormTestHelper.findByName(TEST_NAME);
     expect(found).toBeDefined();
