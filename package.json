@@ -19,6 +19,8 @@
     "build": "tsup --config tsup.config.ts",
     "postbuild": "umbraco-mcp-generate-types",
     "compile": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "watch": "tsup --config tsup.config.ts --watch",
     "generate": "orval --config orval.config.ts",
     "start:umbraco": "bash scripts/start-umbraco.sh",
@@ -60,6 +62,7 @@
     "@anthropic-ai/claude-agent-sdk": "^0.3.191",
     "@cloudflare/workers-oauth-provider": "^0.8.1",
     "@cloudflare/workers-types": "^5.20260825.1",
+    "@eslint/js": "^9.39.5",
     "@jest/types": "^29.6.3",
     "@modelcontextprotocol/inspector": "1.0.1",
     "@playwright/test": "^1.61.1",
@@ -69,6 +72,8 @@
     "@types/yargs": "^17.0.33",
     "@umbraco-cms/mcp-dev": "^19.0.0",
     "agents": "^0.6.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
     "jest": "^30.4.2",
     "msw": "^2.14.6",
     "orval": "^8.19.0",
@@ -77,6 +82,7 @@
     "ts-node": "^10.9.2",
     "tsup": "^8.4.0",
     "typescript": "^5.8.3",
+    "typescript-eslint": "^8.76.0",
     "undici": "^8.9.0",
     "wrangler": "^4.104.0"
   }
