@@ -80,13 +80,13 @@ export class FolderTestHelper {
   /**
    * Recursively normalizes IDs for snapshot testing.
    */
-  static normalizeIds(data: any): any {
+  static normalizeIds(data: unknown): unknown {
     if (Array.isArray(data)) {
       return data.map((item) => this.normalizeIds(item));
     }
 
     if (data && typeof data === "object") {
-      const normalized: Record<string, any> = { ...data };
+      const normalized: Record<string, unknown> = { ...data };
       if (normalized.id) {
         normalized.id = "00000000-0000-0000-0000-000000000000";
       }
