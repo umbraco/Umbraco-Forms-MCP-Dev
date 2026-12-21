@@ -41,20 +41,45 @@ const mockCmsServer: McpServerConfig = {
   proxyTools: true,
 };
 
+/** A chained server started as a child process (the stdio member of McpServerConfig). */
+type StdioServerConfig = Extract<McpServerConfig, { command: string }>;
+
 /**
  * Real Umbraco CMS MCP server configuration.
+ *
+ * Its credentials are set by `configureChainedServerAuth()` once the entry point has
+ * resolved them. They are not read from `process.env` here: this module is evaluated
+ * before `loadServerConfig()` loads an `--env` file or reads `--umbraco-*` flags, and the
+ * child gets `env` on top of this process's environment, so a value read here would hide
+ * the resolved one (umbraco/Umbraco-Forms-MCP-Dev#166).
  */
-const realCmsServer: McpServerConfig = {
+const realCmsServer: StdioServerConfig = {
   name: "cms",
   command: "npx",
   args: ["-y", "@umbraco-cms/mcp-dev@19"],
-  env: {
-    UMBRACO_BASE_URL: process.env.UMBRACO_BASE_URL || "http://localhost:44391",
-    UMBRACO_CLIENT_ID: process.env.UMBRACO_CLIENT_ID || "",
-    UMBRACO_CLIENT_SECRET: process.env.UMBRACO_CLIENT_SECRET || "",
-  },
   proxyTools: true,
 };
+
+/** Credentials the chained CMS server authenticates with. */
+export interface ChainedServerAuth {
+  baseUrl: string;
+  clientId: string;
+  clientSecret: string;
+}
+
+/**
+ * Passes the resolved Umbraco credentials to the chained CMS server.
+ *
+ * Call this after `loadServerConfig()` and before the chained server is first connected
+ * (tool discovery in `main()`), with the same values used for `initializeUmbracoFetch()`.
+ */
+export function configureChainedServerAuth(auth: ChainedServerAuth): void {
+  realCmsServer.env = {
+    UMBRACO_BASE_URL: auth.baseUrl,
+    UMBRACO_CLIENT_ID: auth.clientId,
+    UMBRACO_CLIENT_SECRET: auth.clientSecret,
+  };
+}
 
 /**
  * External MCP servers to chain to.

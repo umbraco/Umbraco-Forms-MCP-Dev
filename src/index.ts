@@ -67,7 +67,7 @@ import workflowTypeCollection from "./umbraco-api/tools/workflow-type/index.js";
 import { mcpClientManager } from "./umbraco-api/mcp-client.js";
 
 // Import MCP server chain configuration
-import { mcpServers } from "./config/mcp-servers.js";
+import { mcpServers, configureChainedServerAuth } from "./config/mcp-servers.js";
 
 // Import registries for tool filtering
 import {
@@ -79,28 +79,36 @@ import {
   UMBRACO_TARGET_MAJOR,
 } from "./config/index.js";
 
-// Initialize the SDK's fetch client for real Umbraco API calls.
-// This enables the Orval-generated client to authenticate via client_credentials.
-const baseUrl = process.env.UMBRACO_BASE_URL || "http://localhost:44391";
-const clientId = process.env.UMBRACO_CLIENT_ID || "";
-const clientSecret = process.env.UMBRACO_CLIENT_SECRET || "";
-if (clientId) {
-  initializeUmbracoFetch({ baseUrl, clientId, clientSecret });
-}
-
 // Configure the API client for use with toolkit helpers
 // This connects your generated Orval client to executeGetApiCall, executeVoidApiCall, etc.
 configureApiClient(() => getUmbracoFormsManagementAPI());
 
 // ============================================================================
-// Tool Filtering Setup
+// Server Configuration and Credentials
 // ============================================================================
 
 // Clear config cache to ensure fresh config for each server start
 clearConfigCache();
 
-// Load server configuration (includes filtering settings from env vars)
+// Load server configuration (credentials and filtering settings). This is what loads an
+// `--env <file>` and reads `--umbraco-*` CLI flags, so credentials must come from it rather
+// than from process.env before it (umbraco/Umbraco-Forms-MCP-Dev#166).
 const serverConfig = await loadServerConfig(true);
+
+// Initialize the SDK's fetch client for real Umbraco API calls.
+// This enables the Orval-generated client to authenticate via client_credentials.
+// Precedence (resolved by loadServerConfig): --umbraco-* CLI flag, then the environment,
+// which an explicit --env file overrides and ./.env only fills in.
+const { auth } = serverConfig.umbraco;
+const baseUrl = auth.baseUrl || "http://localhost:44391";
+const clientId = auth.clientId;
+const clientSecret = auth.clientSecret;
+if (clientId) {
+  initializeUmbracoFetch({ baseUrl, clientId, clientSecret });
+}
+
+// The chained CMS server authenticates with the same credentials.
+configureChainedServerAuth({ baseUrl, clientId, clientSecret });
 
 // Create collection config loader with our registries
 const configLoader = createCollectionConfigLoader({
