@@ -3444,6 +3444,32 @@ export const getTreeSecurityRootResponse = zod.object({
 })
 
 
+export const getTreeSecuritySiblingsQueryParams = zod.object({
+  "target": zod.guid().optional(),
+  "before": zod.coerce.number().int().optional(),
+  "after": zod.coerce.number().int().optional()
+})
+
+export const getTreeSecuritySiblingsResponse = zod.object({
+  "totalBefore": zod.int(),
+  "totalAfter": zod.int(),
+  "items": zod.array(zod.object({
+  "hasChildren": zod.boolean(),
+  "id": zod.guid(),
+  "parent": zod.object({
+  "id": zod.guid()
+}).nullish(),
+  "flags": zod.array(zod.object({
+  "alias": zod.string()
+})),
+  "name": zod.string(),
+  "isFolder": zod.boolean(),
+  "isGroup": zod.boolean(),
+  "icon": zod.string().optional()
+}))
+})
+
+
 export const getThemeResponseItem = zod.object({
   "name": zod.string()
 })

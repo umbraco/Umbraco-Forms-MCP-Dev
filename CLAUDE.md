@@ -17,7 +17,7 @@ Mirrors the Umbraco CMS MCP's and Automate MCP's `v17/*` branches:
   branches come off `v17/dev` and never merge into `main`/`dev`.
 - Package version is `17.x`; the chained CMS MCP is `@umbraco-cms/mcp-dev@17`.
 - The SDK packages (`@umbraco-cms/mcp-server-sdk`, `@umbraco-cms/mcp-hosted`) are **not** versioned
-  per Umbraco major - stay on the same version as `main` (`1.1.x`), which must also be the one the
+  per Umbraco major - stay on the same version as `main` (`1.3.x`), which must also be the one the
   chained `@umbraco-cms/mcp-dev@17` depends on (see Hosted Worker). The major this server targets
   is `UMBRACO_TARGET_MAJOR` (`"17"` here), stamped by `npm run generate`.
 - Umbraco 17 serves OpenAPI through Swashbuckle: the Forms spec is
@@ -26,7 +26,7 @@ Mirrors the Umbraco CMS MCP's and Automate MCP's `v17/*` branches:
   (3.1) and `/umbraco/openapi/oauth2-redirect.html`.
 - `orval.config.ts` reads the spec from `UMBRACO_BASE_URL`, the same instance the target-major
   transformer queries, so `npm run generate` can't mix one install's spec with another's version.
-- The demo site is Umbraco.Cms 17.7.0, Umbraco.Forms 17.7.1, Clean 7.0.8, with its own database
+- The demo site is Umbraco.Cms 17.8.3, Umbraco.Forms 17.8.0, Clean 7.0.8, with its own database
   (`FormsMcpDbV17`) - Umbraco can't migrate down, so never point it at a database a v18 site has
   used. To run it beside a v18 site, start it on other ports (e.g. 44391/9220).
 - Swashbuckle's spec differs from Umbraco 18's in ways the generated code shows: enum references
