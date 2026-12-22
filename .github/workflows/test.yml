@@ -1,29 +1,61 @@
 name: Test
 
+# Pushes to dev/main run the suite too: that catches a merge that breaks the
+# line, and it is the only way to save caches that PRs can read. GitHub scopes
+# a cache saved by a PR run to that PR.
 on:
   push:
     branches: [dev, main, v17/main, v17/dev]
   pull_request:
     branches: [dev, main, v17/main, v17/dev]
 
-jobs:
-  test:
-    name: Test Suite
-    runs-on: ubuntu-latest
+# A new push to the same PR (or a quick string of merges) cancels the run it
+# supersedes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
-    services:
-      sqlserver:
-        image: mcr.microsoft.com/mssql/server:2022-latest
-        env:
-          ACCEPT_EULA: Y
-          MSSQL_SA_PASSWORD: Moloko99
-        ports:
-          - 1433:1433
-        options: >-
-          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P Moloko99 -C -Q 'SELECT 1' || exit 1"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 10
+jobs:
+  # Needs no Umbraco, so a type or lint error fails the PR in about a minute.
+  build:
+    name: Build & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Compile TypeScript
+        run: npm run compile
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+  # The Jest suite runs one file at a time against one Umbraco, because tests
+  # share its database. On CI it is split into shards instead, each on its own
+  # runner with its own SQL Server and Umbraco, so they cannot interfere.
+  # scripts/ci/jest-shard-sequencer.mjs splits them by recorded duration.
+  # Locally `npm test` is unchanged.
+  integration:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: 'Integration 1/2', shard: '1/2' }
+          - { name: 'Integration 2/2', shard: '2/2' }
 
     env:
       UMBRACO_CLIENT_ID: umbraco-back-office-mcp
@@ -37,44 +69,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
+      # SQL Server as a step, not a `services:` container: a service container
+      # is pulled and health-checked before the first step (~30s of pure
+      # waiting). Started in the background, it boots while .NET and npm set up.
+      - name: Start SQL Server (background)
+        run: |
+          nohup docker run -d --name sqlserver \
+            -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=Moloko99 -p 1433:1433 \
+            mcr.microsoft.com/mssql/server:2022-latest > /tmp/sqlserver-start.log 2>&1 &
+
+      # ── Start Umbraco before npm, so its build and boot overlap npm ci ──
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
 
-      - name: Cache NuGet packages
-        uses: actions/cache@v4
+      # Restored on PRs, saved only from pushes (see the save step below).
+      - name: Restore NuGet packages
+        id: nuget-cache
+        uses: actions/cache/restore@v4
         with:
           path: ~/.nuget/packages
           key: nuget-${{ hashFiles('**/*.csproj') }}
           restore-keys: nuget-
-
-      - name: Install npm dependencies
-        run: npm ci
-
-      - name: Compile TypeScript
-        run: npm run compile
-
-      - name: Build
-        run: npm run build
-
-      - name: Run unit tests
-        # Unit tests outside src/umbraco-api/tools/*/__tests__, which the
-        # per-collection step below never reaches. They need no Umbraco, so
-        # they run before it starts.
-        # src/testing/__tests__/ is left out: it needs a live Umbraco.
-        run: |
-          NODE_OPTIONS="--max-old-space-size=4096" node --experimental-vm-modules node_modules/jest/bin/jest.js \
-            --runInBand \
-            --testPathPatterns="src/__tests__/" \
-            --testPathPatterns="src/config/__tests__/" \
-            --testPathPatterns="src/umbraco-api/api/__tests__/"
 
       - name: Setup .NET dev certs
         run: dotnet dev-certs https
@@ -90,19 +108,33 @@ jobs:
           }
           EOF
 
-      - name: Create database
-        run: |
-          docker exec ${{ job.services.sqlserver.id }} /opt/mssql-tools18/bin/sqlcmd \
-            -S localhost -U sa -P Moloko99 -C \
-            -Q "IF DB_ID('forms-mcp-ci') IS NULL CREATE DATABASE [forms-mcp-ci]"
-
+      # Builds the site while SQL Server is still booting, then waits for SQL
+      # Server and creates the database before running it: Umbraco installs
+      # into the database on boot. `exec` keeps the recorded PID pointing at
+      # the Umbraco process.
       - name: Start Umbraco
         run: |
-          cd demo-site
-          ASPNETCORE_ENVIRONMENT=Development \
-          ASPNETCORE_URLS="http://localhost:9219;https://localhost:44390" \
-          dotnet run --no-launch-profile > /tmp/umbraco.log 2>&1 &
+          (
+            cd demo-site
+            dotnet build -nologo -v q
+            bash ../.github/scripts/wait-for-sqlserver.sh
+            docker exec sqlserver /opt/mssql-tools18/bin/sqlcmd \
+              -S localhost -U sa -P Moloko99 -C \
+              -Q "IF DB_ID('forms-mcp-ci') IS NULL CREATE DATABASE [forms-mcp-ci]"
+            ASPNETCORE_ENVIRONMENT=Development \
+            ASPNETCORE_URLS="http://localhost:9219;https://localhost:44390" \
+            exec dotnet run --no-build --no-launch-profile
+          ) > /tmp/umbraco.log 2>&1 &
           echo $! > /tmp/umbraco.pid
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install npm dependencies
+        run: npm ci
 
       - name: Wait for Umbraco
         run: |
@@ -140,32 +172,50 @@ jobs:
           done
           exit 1
 
-      - name: Run tests per collection
+      - name: Run tests (shard ${{ matrix.shard }})
+        id: tests
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: node --experimental-vm-modules node_modules/jest/bin/jest.js --no-coverage --shard=${{ matrix.shard }}
+
+      - name: Test failure report
+        if: failure() && steps.tests.outcome == 'failure'
         run: |
-          set +e
-          FAILED=0
-          for dir in src/umbraco-api/tools/*/; do
-            collection=$(basename "$dir")
-            if [ ! -d "${dir}__tests__" ]; then
-              continue
-            fi
-            echo "=== ${collection} ==="
-            NODE_OPTIONS="--max-old-space-size=4096" node --experimental-vm-modules node_modules/jest/bin/jest.js \
-              --runInBand --testPathPatterns="tools/${collection}/__tests__"
-            if [ $? -ne 0 ]; then
-              echo "*** FAILED: ${collection} ***"
-              FAILED=1
-            fi
-          done
-          exit $FAILED
+          echo "## Test Failures (shard ${{ matrix.shard }})" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          cat test-failures.log >> $GITHUB_STEP_SUMMARY 2>/dev/null || echo "No failure log found"
+          echo '```' >> $GITHUB_STEP_SUMMARY
 
       - name: Upload snapshots on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: snapshots
+          name: snapshots-${{ strategy.job-index }}
           path: src/umbraco-api/tools/*/__tests__/__snapshots__/*.snap
 
       - name: Dump Umbraco log on failure
         if: failure()
         run: tail -200 /tmp/umbraco.log || true
+
+      # Only pushes save, and only on a miss, so PRs can read the cache. One
+      # leg saves it.
+      - name: Save NuGet packages
+        if: success() && github.event_name == 'push' && strategy.job-index == 0 && steps.nuget-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ steps.nuget-cache.outputs.cache-primary-key }}
+
+  # The branch ruleset requires a check named "Test Suite". It used to be the
+  # single test job; now it is this gate, which fails unless every job above
+  # succeeded.
+  test-suite:
+    name: Test Suite
+    if: always()
+    needs: [build, integration]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check results
+        run: |
+          echo "build=${{ needs.build.result }} integration=${{ needs.integration.result }}"
+          [ "${{ needs.build.result }}" = "success" ] && [ "${{ needs.integration.result }}" = "success" ]

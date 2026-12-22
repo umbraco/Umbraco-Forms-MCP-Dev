@@ -140,7 +140,7 @@ describe("shared schema contract", () => {
       // If Forms marks a new property required and it isn't listed here,
       // create-form starts demanding boilerplate the caller cannot know.
       const required = Object.entries(postFormBody.shape)
-        .filter(([, schema]) => !(schema as any).safeParse(undefined).success)
+        .filter(([, schema]) => !schema.safeParse(undefined).success)
         .map(([key]) => key);
 
       const covered = new Set<string>([
@@ -220,11 +220,11 @@ describe("shared schema contract", () => {
             ],
           },
         ],
-      } as any);
+      });
 
       const client = getUmbracoFormsManagementAPI();
       const response = (await client.postForm(
-        minimal as any,
+        minimal,
         CAPTURE_RAW_HTTP_RESPONSE,
       )) as unknown as HttpResponse<unknown>;
 

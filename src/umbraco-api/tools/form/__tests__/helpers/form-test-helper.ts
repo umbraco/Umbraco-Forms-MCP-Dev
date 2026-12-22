@@ -84,7 +84,7 @@ export class FormTestHelper {
    * does a blanket regex replace of any GUID-shaped substring (whole-value
    * or embedded, e.g. in "path") plus known volatile non-GUID fields.
    */
-  static normalizeIds(data: any): any {
+  static normalizeIds(data: unknown): unknown {
     const GUID_REGEX = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
     const BLANK_UUID = "00000000-0000-0000-0000-000000000000";
 
@@ -93,7 +93,7 @@ export class FormTestHelper {
     }
 
     if (data && typeof data === "object") {
-      const normalized: Record<string, any> = { ...data };
+      const normalized: Record<string, unknown> = { ...data };
 
       for (const key of Object.keys(normalized)) {
         const value = normalized[key];

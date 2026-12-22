@@ -15,8 +15,8 @@ describe("update-record", () => {
   beforeAll(async () => {
     // A form with a free-text field, so any value passes the field's validation.
     builder = await new FormSubmissionBuilder().withName("_Test Update Record").create();
-    const fields = (builder.getDesign().pages as any)[0].fieldSets[0].containers[0].fields;
-    fieldId = fields.find((field: { alias: string }) => field.alias === TEST_FIELD_ALIAS).id;
+    const fields = builder.getDesign().pages[0].fieldSets[0].containers[0].fields;
+    fieldId = fields.find((field) => field.alias === TEST_FIELD_ALIAS)!.id;
   });
 
   afterAll(async () => {

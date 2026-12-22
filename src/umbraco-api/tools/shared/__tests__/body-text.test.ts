@@ -11,6 +11,7 @@
  * and what must still be blocked — so the rules can't quietly revert or widen.
  */
 
+import type { ToolDefinition } from "@umbraco-cms/mcp-server-sdk";
 import { withBodyTextSanitization } from "../body-text.js";
 
 type Handler = (args: Record<string, unknown>, context: unknown) => Promise<unknown>;
@@ -18,6 +19,7 @@ type Handler = (args: Record<string, unknown>, context: unknown) => Promise<unkn
 /** Wraps a pass-through tool so the sanitiser can be driven directly. */
 function sanitized() {
   const seen: Record<string, unknown>[] = [];
+  // `slices` is omitted: the probe is only decorated, never registered.
   const tool = {
     name: "probe",
     description: "probe",
@@ -25,8 +27,8 @@ function sanitized() {
     handler: (async (args: Record<string, unknown>) => {
       seen.push(args);
       return { ok: true };
-    }) as unknown as Handler,
-  } as any;
+    }) as unknown as ToolDefinition["handler"],
+  } as ToolDefinition;
 
   const decorated = withBodyTextSanitization(tool);
   return {
