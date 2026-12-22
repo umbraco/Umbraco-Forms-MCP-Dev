@@ -22,7 +22,7 @@ release). `v18/dev` is the integration branch. Feature branches come off `v18/de
 into `main`/`dev`. The chained CMS MCP is `@umbraco-cms/mcp-dev@18`. The v17 line is
 generated from Umbraco 17's Swashbuckle spec (`/umbraco/swagger/forms-management/swagger.json`)
 and its `CLAUDE.md` lists what differs; Umbraco 17 work never merges into `main`/`dev`. The SDK
-packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.1.x`),
+packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.3.x`),
 which must also be the one the chained `@umbraco-cms/mcp-dev` depends on (see Hosted Worker).
 
 ### Supporting every Forms release on the major
