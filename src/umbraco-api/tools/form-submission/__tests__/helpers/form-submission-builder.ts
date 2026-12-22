@@ -62,7 +62,7 @@ export class FormSubmissionBuilder {
     const design: FormDesign = structuredClone(scaffoldResponse.data);
     design.name = this.formName;
 
-    const container = (design.pages as any)[0].fieldSets[0].containers[0];
+    const container = design.pages[0].fieldSets[0].containers[0];
     const templateField = container.fields[0];
 
     // The scaffold's default dataConsent field is mandatory — leave it in

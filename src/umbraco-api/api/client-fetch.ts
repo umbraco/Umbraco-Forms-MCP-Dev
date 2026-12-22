@@ -8,9 +8,9 @@
  * Used by the hosted MCP server (worker.ts) - not used in stdio mode.
  */
 
-import type { HttpResponse } from "@umbraco-cms/mcp-server-sdk";
 import {
   createUmbracoFetchClient,
+  type FetchClientOptions,
   type UmbracoFetchClientConfig,
 } from "@umbraco-cms/mcp-hosted";
 
@@ -27,19 +27,19 @@ export function createWorkerClient(config: UmbracoFetchClientConfig) {
   const fetchClient = createUmbracoFetchClient(config);
 
   return {
-    getItems: (params?: { skip?: number; take?: number }, options?: any) =>
+    getItems: (params?: { skip?: number; take?: number }, options?: FetchClientOptions) =>
       fetchClient(
         { method: "get", url: "/umbraco/example/api/v1/item", params: params as Record<string, unknown> },
         options
       ),
-    getItemById: (id: string, options?: any) =>
+    getItemById: (id: string, options?: FetchClientOptions) =>
       fetchClient(
         { method: "get", url: `/umbraco/example/api/v1/item/${id}` },
         options
       ),
     createItem: (
       data: { name: string; description?: string; isActive?: boolean },
-      options?: any
+      options?: FetchClientOptions
     ) =>
       fetchClient(
         { method: "post", url: "/umbraco/example/api/v1/item", data },
@@ -48,20 +48,20 @@ export function createWorkerClient(config: UmbracoFetchClientConfig) {
     updateItem: (
       id: string,
       data: { name: string; description?: string; isActive?: boolean },
-      options?: any
+      options?: FetchClientOptions
     ) =>
       fetchClient(
         { method: "put", url: `/umbraco/example/api/v1/item/${id}`, data },
         options
       ),
-    deleteItem: (id: string, options?: any) =>
+    deleteItem: (id: string, options?: FetchClientOptions) =>
       fetchClient(
         { method: "delete", url: `/umbraco/example/api/v1/item/${id}` },
         options
       ),
     searchItems: (
       params: { query: string; skip?: number; take?: number },
-      options?: any
+      options?: FetchClientOptions
     ) =>
       fetchClient(
         { method: "get", url: "/umbraco/example/api/v1/item/search", params: params as Record<string, unknown> },

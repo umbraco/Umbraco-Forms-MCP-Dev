@@ -17,7 +17,7 @@ Mirrors the Umbraco CMS MCP's and Automate MCP's `v17/*` branches:
   branches come off `v17/dev` and never merge into `main`/`dev`.
 - Package version is `17.x`; the chained CMS MCP is `@umbraco-cms/mcp-dev@17`.
 - The SDK packages (`@umbraco-cms/mcp-server-sdk`, `@umbraco-cms/mcp-hosted`) are **not** versioned
-  per Umbraco major - stay on the same version as `main` (`1.1.x`), which must also be the one the
+  per Umbraco major - stay on the same version as `main` (`1.3.x`), which must also be the one the
   chained `@umbraco-cms/mcp-dev@17` depends on (see Hosted Worker). The major this server targets
   is `UMBRACO_TARGET_MAJOR` (`"17"` here), stamped by `npm run generate`.
 - Umbraco 17 serves OpenAPI through Swashbuckle: the Forms spec is
@@ -26,7 +26,7 @@ Mirrors the Umbraco CMS MCP's and Automate MCP's `v17/*` branches:
   (3.1) and `/umbraco/openapi/oauth2-redirect.html`.
 - `orval.config.ts` reads the spec from `UMBRACO_BASE_URL`, the same instance the target-major
   transformer queries, so `npm run generate` can't mix one install's spec with another's version.
-- The demo site is Umbraco.Cms 17.7.0, Umbraco.Forms 17.7.1, Clean 7.0.8, with its own database
+- The demo site is Umbraco.Cms 17.8.3, Umbraco.Forms 17.8.0, Clean 7.0.8, with its own database
   (`FormsMcpDbV17`) - Umbraco can't migrate down, so never point it at a database a v18 site has
   used. To run it beside a v18 site, start it on other ports (e.g. 44391/9220).
 - Swashbuckle's spec differs from Umbraco 18's in ways the generated code shows: enum references
@@ -106,6 +106,8 @@ the Forms release tables in `api/relax-mid-line-fields.ts`.
 ```bash
 npm run build          # Build with tsup
 npm run compile        # Type-check only
+npm run lint           # ESLint (flat config in eslint.config.js); CI fails on any lint error
+npm run lint:fix       # Apply ESLint auto-fixes
 npm run generate       # Generate API client from OpenAPI spec (Orval) - reads UMBRACO_BASE_URL
 npm run inspect        # Run MCP inspector
 npm run test           # Unit tests only
@@ -115,7 +117,11 @@ npm run test:all       # Both unit and eval tests
 
 **Single test:** `npm test -- src/path/__tests__/file.test.ts` (the path is a regex matched against the full file path; `npm run test:one -- <path>` also works and adds `--forceExit`).
 
-**Always use npm scripts** (`npm run compile`, `npm test`, `npm run build`) — never run `node`, `npx tsc`, or `jest` directly.
+**Always use npm scripts** (`npm run compile`, `npm run lint`, `npm test`, `npm run build`) — never run `node`, `npx tsc`, or `jest` directly.
+
+**After changing any code, run `npm run compile` and `npm run lint` and fix all errors before committing or reporting the task done.** Both run in CI (Build & Lint job) and block the PR.
+
+CI (`.github/workflows/test.yml`) runs the Jest suite in **Integration i/n** legs, each on its own runner with its own SQL Server and Umbraco, using `--shard`. `scripts/ci/jest-shard-sequencer.mjs` splits the files by the durations in `scripts/ci/jest-shard-timings.json` (refresh with `node scripts/ci/update-jest-shard-timings.mjs <run-id>`). The required `Test Suite` check is a gate job that fails unless every other job passed. Locally `npm test` is unchanged.
 
 ## Source Structure
 

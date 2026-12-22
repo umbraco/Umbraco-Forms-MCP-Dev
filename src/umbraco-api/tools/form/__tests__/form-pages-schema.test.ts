@@ -13,6 +13,7 @@ import { randomUUID } from "node:crypto";
 import { relaxedPagesSchema, normalizePages } from "../shared/form-pages-schema.js";
 import { FORMS_FIELD_TYPE_IDS } from "../shared/form-field-types.js";
 import { FormTestHelper } from "./helpers/form-test-helper.js";
+import type { FieldSet } from "../../../api/generated/umbracoFormsManagementApi.js";
 
 const FORM_ID = "11111111-1111-1111-1111-111111111111";
 
@@ -87,7 +88,7 @@ describe("normalizePages", () => {
     const [page] = normalizePages(minimalPages, FORM_ID);
 
     expect(page.form).toBe(FORM_ID);
-    expect((page.fieldSets as any)[0].page).toBe(page.id);
+    expect((page.fieldSets as FieldSet[])[0].page).toBe(page.id);
   });
 
   it("should expand the fieldSet.fields shorthand into one full-width container", () => {
@@ -100,7 +101,7 @@ describe("normalizePages", () => {
     ];
 
     const [page] = normalizePages(pages, FORM_ID);
-    const fieldSet = (page.fieldSets as any)[0];
+    const fieldSet = (page.fieldSets as FieldSet[])[0];
 
     expect(fieldSet.containers).toHaveLength(1);
     expect(fieldSet.containers[0].width).toBe(12);
@@ -119,7 +120,7 @@ describe("normalizePages", () => {
 
     expect(normalized[0].sortOrder).toBe(0);
     expect(normalized[1].sortOrder).toBe(1);
-    expect((normalized[0].fieldSets as any)[1].sortOrder).toBe(1);
+    expect((normalized[0].fieldSets as FieldSet[])[1].sortOrder).toBe(1);
   });
 
   it("should preserve caller-supplied ids and sort orders", () => {
@@ -140,8 +141,8 @@ describe("normalizePages", () => {
 
   describe("alias handling", () => {
     const aliasesOf = (pages: unknown) =>
-      (normalizePages(pages, FORM_ID)[0].fieldSets as any)[0].containers[0].fields.map(
-        (f: any) => f.alias,
+      (normalizePages(pages, FORM_ID)[0].fieldSets as FieldSet[])[0].containers[0].fields.map(
+        (f) => f.alias,
       );
 
     it("should derive an alias from the caption", () => {
@@ -213,7 +214,7 @@ describe("normalizePages", () => {
       },
     ];
 
-    const field = (normalizePages(pages, FORM_ID)[0].fieldSets as any)[0]
+    const field = (normalizePages(pages, FORM_ID)[0].fieldSets as FieldSet[])[0]
       .containers[0].fields[0];
 
     expect(field.regex).toBeNull();
