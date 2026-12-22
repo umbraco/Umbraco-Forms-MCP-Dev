@@ -21,12 +21,12 @@ dist-tag from the version suffix, so stable 19.x releases publish under `latest`
 under `beta`/`rc`. The Umbraco 18 line (`v18/main`) publishes under `sts-18*` dist-tags with
 `--latest=false`, as `v17/main` does under `lts-17*`, so it never takes `latest` back. The chained
 CMS MCP is `@umbraco-cms/mcp-dev@19`. The demo site is Umbraco 19.0.0, Forms
-19.0.0 and Clean 19.0.0-rc04 (no stable Clean 19 yet) on `net11.0` (.NET 11 SDK; CI uses
+19.0.1 and Clean 19.0.0-rc04 (no stable Clean 19 yet) on `net11.0` (.NET 11 SDK; CI uses
 `11.0.x`), on its own database (e.g. `FormsMcpDbV19`, set locally). The Umbraco 18 line is on
 `v18/*`. The v17 line is generated from Umbraco 17's Swashbuckle spec
 (`/umbraco/swagger/forms-management/swagger.json`) and its `CLAUDE.md` lists what differs. Umbraco
 18 and 17 work never merges into `main`/`dev`. The SDK
-packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.1.x`),
+packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.3.x`),
 which must also be the one the chained `@umbraco-cms/mcp-dev` depends on (see Hosted Worker).
 
 ### Supporting every Forms release on the major
@@ -101,6 +101,8 @@ the Forms release tables in `api/relax-mid-line-fields.ts`.
 ```bash
 npm run build          # Build with tsup
 npm run compile        # Type-check only
+npm run lint           # ESLint (flat config in eslint.config.js); CI fails on any lint error
+npm run lint:fix       # Apply ESLint auto-fixes
 npm run generate       # Generate API client from OpenAPI spec (Orval)
 npm run inspect        # Run MCP inspector
 npm run test           # Unit tests only
@@ -110,7 +112,11 @@ npm run test:all       # Both unit and eval tests
 
 **Single test:** `npm test -- src/path/__tests__/file.test.ts` (the path is a regex matched against the full file path; `npm run test:one -- <path>` also works and adds `--forceExit`).
 
-**Always use npm scripts** (`npm run compile`, `npm test`, `npm run build`) — never run `node`, `npx tsc`, or `jest` directly.
+**Always use npm scripts** (`npm run compile`, `npm run lint`, `npm test`, `npm run build`) — never run `node`, `npx tsc`, or `jest` directly.
+
+**After changing any code, run `npm run compile` and `npm run lint` and fix all errors before committing or reporting the task done.** Both run in CI (Build & Lint job) and block the PR.
+
+CI (`.github/workflows/test.yml`) runs the Jest suite in **Integration i/n** legs, each on its own runner with its own SQL Server and Umbraco, using `--shard`. `scripts/ci/jest-shard-sequencer.mjs` splits the files by the durations in `scripts/ci/jest-shard-timings.json` (refresh with `node scripts/ci/update-jest-shard-timings.mjs <run-id>`). The required `Test Suite` check is a gate job that fails unless every other job passed. Locally `npm test` is unchanged.
 
 ## Source Structure
 

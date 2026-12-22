@@ -7,7 +7,7 @@
  * 404 a missing endpoint produces, never an ordinary one.
  */
 
-import { UmbracoApiError, initializeUmbracoFetch } from "@umbraco-cms/mcp-server-sdk";
+import { UmbracoApiError, initializeUmbracoFetch, type ToolDefinition } from "@umbraco-cms/mcp-server-sdk";
 import {
   FORMS_FEATURE_MIN_VERSIONS,
   formsVersionSupports,
@@ -17,6 +17,12 @@ import {
   withFormsFeature,
   type FormsFeature,
 } from "../forms-version.js";
+
+/**
+ * The probes below omit `slices` (they are only decorated, never registered)
+ * and are called directly with placeholder args and context.
+ */
+type Handler = (args: Record<string, unknown>, context: unknown) => Promise<unknown>;
 
 describe("formsVersionSupports", () => {
   it("should gate each endpoint at its first 17.x release", () => {
@@ -117,12 +123,12 @@ describe("withFormsFeature against the connected instance", () => {
       name: "probe",
       description: "probe",
       inputSchema: {},
-      handler: async () => {
+      handler: (async () => {
         throw notFound;
-      },
-    } as any);
+      }) as ToolDefinition<{}>["handler"],
+    } as ToolDefinition<{}>);
 
-    await expect((tool.handler as any)({}, {})).rejects.toBe(notFound);
+    await expect((tool.handler as Handler)({}, {})).rejects.toBe(notFound);
   });
 
   it("should leave other failures alone without looking up the version", async () => {
@@ -131,11 +137,11 @@ describe("withFormsFeature against the connected instance", () => {
       name: "probe",
       description: "probe",
       inputSchema: {},
-      handler: async () => {
+      handler: (async () => {
         throw badRequest;
-      },
-    } as any);
+      }) as ToolDefinition<{}>["handler"],
+    } as ToolDefinition<{}>);
 
-    await expect((tool.handler as any)({}, {})).rejects.toBe(badRequest);
+    await expect((tool.handler as Handler)({}, {})).rejects.toBe(badRequest);
   });
 });
