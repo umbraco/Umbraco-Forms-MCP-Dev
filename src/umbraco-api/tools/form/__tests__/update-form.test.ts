@@ -13,6 +13,11 @@ import type { FormDesign } from "../../../api/generated/umbracoFormsManagementAp
 const TEST_NAME = "_Test Update Form";
 const TEST_NAME_RENAMED = "_Test Update Form Renamed";
 
+// Designs read back with get-form-by-id are sent straight to update-form, so
+// type them as that tool's input rather than as the generated FormDesign
+// (whose nullable prevalue captions the tool's input schema does not accept).
+type UpdateFormInput = Parameters<typeof updateFormTool.handler>[0];
+
 describe("update-form", () => {
   setupTestEnvironment();
 
@@ -30,10 +35,10 @@ describe("update-form", () => {
       { id: builder.getId(), applyDictionaryTranslations: undefined },
       context,
     );
-    const design = getStructuredContent(getResult) as unknown as FormDesign;
+    const design = getStructuredContent(getResult) as UpdateFormInput;
 
     const result = await updateFormTool.handler(
-      { ...design, name: TEST_NAME_RENAMED } as any,
+      { ...design, name: TEST_NAME_RENAMED },
       context,
     );
 
@@ -55,11 +60,11 @@ describe("update-form", () => {
     builder = await new FormBuilder().withName(TEST_NAME).create();
     const stale = getStructuredContent(
       await getFormByIdTool.handler({ id: builder.getId(), applyDictionaryTranslations: undefined }, context),
-    ) as unknown as FormDesign;
+    ) as UpdateFormInput;
     expect(stale.concurrencyToken).toBeTruthy();
 
-    await updateFormTool.handler({ ...stale, name: TEST_NAME_RENAMED } as any, context);
-    const result = await updateFormTool.handler({ ...stale, name: `${TEST_NAME} Overwrite` } as any, context);
+    await updateFormTool.handler({ ...stale, name: TEST_NAME_RENAMED }, context);
+    const result = await updateFormTool.handler({ ...stale, name: `${TEST_NAME} Overwrite` }, context);
 
     expect(result.isError).toBe(true);
     expect(validateErrorResult(result)).toMatchObject({ status: 409 });
@@ -77,10 +82,10 @@ describe("update-form", () => {
       { id: builder.getId(), applyDictionaryTranslations: undefined },
       context,
     );
-    const design = getStructuredContent(getResult) as unknown as FormDesign;
+    const design = getStructuredContent(getResult) as UpdateFormInput;
 
     const result = await updateFormTool.handler(
-      { ...design, id: "00000000-0000-0000-0000-000000000000" } as any,
+      { ...design, id: "00000000-0000-0000-0000-000000000000" },
       context,
     );
 

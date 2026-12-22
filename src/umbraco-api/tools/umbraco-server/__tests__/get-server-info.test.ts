@@ -15,10 +15,11 @@ describe("get-server-info", () => {
   setupTestEnvironment();
 
   it("should return the connected Umbraco version", async () => {
-    const result = await (getServerInfoTool.handler as any)({}, createMockRequestHandlerExtra());
+    // A tool without an inputSchema is called with the request context only.
+    const result = await getServerInfoTool.handler(createMockRequestHandlerExtra());
 
     expect(result.isError).toBeFalsy();
     // The suite runs against the demo site this line targets.
-    expect(result.structuredContent.version).toMatch(new RegExp(`^${UMBRACO_TARGET_MAJOR}\\.\\d+\\.\\d+`));
+    expect(result.structuredContent!.version).toMatch(new RegExp(`^${UMBRACO_TARGET_MAJOR}\\.\\d+\\.\\d+`));
   });
 });

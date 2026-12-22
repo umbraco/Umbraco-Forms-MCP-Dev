@@ -24,6 +24,7 @@ import {
   type HttpResponse,
   type ToolDefinition,
 } from "@umbraco-cms/mcp-server-sdk";
+import type { ZodRawShape, ZodType } from "zod";
 
 /** The first Umbraco Forms version with each endpoint group, per major. */
 export const FORMS_FEATURE_MIN_VERSIONS = {
@@ -121,11 +122,14 @@ export function isMissingEndpointError(error: unknown): boolean {
  * Apply it inside the standard decorators, so their error handling formats the
  * result: `withStandardDecorators(withFormsFeature("analytics", tool))`.
  */
-export function withFormsFeature<T extends ToolDefinition<any, any>>(
+export function withFormsFeature<
+  Args extends undefined | ZodRawShape,
+  OutputArgs extends undefined | ZodRawShape | ZodType = undefined,
+>(
   feature: FormsFeature,
-  tool: T,
+  tool: ToolDefinition<Args, OutputArgs>,
   alternative?: string,
-): T {
+): ToolDefinition<Args, OutputArgs> {
   const handler = tool.handler;
   return {
     ...tool,
@@ -149,6 +153,6 @@ export function withFormsFeature<T extends ToolDefinition<any, any>>(
             (alternative ? ` ${alternative}` : ""),
         });
       }
-    }) as unknown as T["handler"],
+    }) as typeof tool.handler,
   };
 }
