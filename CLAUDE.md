@@ -21,12 +21,12 @@ dist-tag from the version suffix, so stable 19.x releases publish under `latest`
 under `beta`/`rc`. The Umbraco 18 line (`v18/main`) publishes under `sts-18*` dist-tags with
 `--latest=false`, as `v17/main` does under `lts-17*`, so it never takes `latest` back. The chained
 CMS MCP is `@umbraco-cms/mcp-dev@19`. The demo site is Umbraco 19.0.0, Forms
-19.0.0 and Clean 19.0.0-rc04 (no stable Clean 19 yet) on `net11.0` (.NET 11 SDK; CI uses
+19.0.1 and Clean 19.0.0-rc04 (no stable Clean 19 yet) on `net11.0` (.NET 11 SDK; CI uses
 `11.0.x`), on its own database (e.g. `FormsMcpDbV19`, set locally). The Umbraco 18 line is on
 `v18/*`. The v17 line is generated from Umbraco 17's Swashbuckle spec
 (`/umbraco/swagger/forms-management/swagger.json`) and its `CLAUDE.md` lists what differs. Umbraco
 18 and 17 work never merges into `main`/`dev`. The SDK
-packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.1.x`),
+packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.3.x`),
 which must also be the one the chained `@umbraco-cms/mcp-dev` depends on (see Hosted Worker).
 
 ### Supporting every Forms release on the major
