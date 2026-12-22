@@ -14,29 +14,11 @@ exports[`get-media-by-path should return the media item for a known virtual path
     },
     "values": [
       {
-        "alias": "umbracoFile",
+        "alias": "altText",
         "culture": null,
-        "editorAlias": "Umbraco.ImageCropper",
+        "editorAlias": "Umbraco.TextArea",
         "segment": null,
-        "value": {
-          "crops": [],
-          "focalPoint": null,
-          "src": "/media/NORMALIZED_PATH/chairs-lamps.jpg",
-        },
-      },
-      {
-        "alias": "umbracoWidth",
-        "culture": null,
-        "editorAlias": "Umbraco.Label",
-        "segment": null,
-        "value": "1920",
-      },
-      {
-        "alias": "umbracoHeight",
-        "culture": null,
-        "editorAlias": "Umbraco.Label",
-        "segment": null,
-        "value": "1280",
+        "value": "A room filled with chairs and some lamps",
       },
       {
         "alias": "umbracoBytes",
@@ -53,11 +35,29 @@ exports[`get-media-by-path should return the media item for a known virtual path
         "value": "jpg",
       },
       {
-        "alias": "altText",
+        "alias": "umbracoFile",
         "culture": null,
-        "editorAlias": "Umbraco.TextArea",
+        "editorAlias": "Umbraco.ImageCropper",
         "segment": null,
-        "value": "A room filled with chairs and some lamps",
+        "value": {
+          "crops": [],
+          "focalPoint": null,
+          "src": "/media/NORMALIZED_PATH/chairs-lamps.jpg",
+        },
+      },
+      {
+        "alias": "umbracoHeight",
+        "culture": null,
+        "editorAlias": "Umbraco.Label",
+        "segment": null,
+        "value": "1280",
+      },
+      {
+        "alias": "umbracoWidth",
+        "culture": null,
+        "editorAlias": "Umbraco.Label",
+        "segment": null,
+        "value": "1920",
       },
     ],
     "variants": [
