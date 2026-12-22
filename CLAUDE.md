@@ -11,13 +11,18 @@ and published to npm. User-facing docs are in `README.md`; repo setup is in `CON
 
 | Umbraco | Branches | Package version | npm dist-tags |
 |---------|----------|-----------------|---------------|
-| **18** | **`main` (releases), `dev` (integration)** | **18.x** | **`latest`, `beta`** |
+| 19 | `main` (releases), `dev` (integration) | 19.x | `latest`, `beta` |
+| **18** | **`v18/main` (releases), `v18/dev` (integration)** | **18.x** | **`sts-18`, `sts-18-beta`** |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x | `lts-17`, `lts-17-beta` |
 
-This is the Umbraco 18 line. The chained CMS MCP is `@umbraco-cms/mcp-dev@18`. The v17 line is
+This is the Umbraco 18 line (`v18/main`, `v18/dev`); `main`/`dev` are the Umbraco 19 line.
+`v18/main` is the release branch: release-tag.yml tags it, never as "latest", and the Azure
+pipeline publishes it under the `sts-18*` npm dist-tags (Umbraco 18 is a short-term support
+release). `v18/dev` is the integration branch. Feature branches come off `v18/dev` and never merge
+into `main`/`dev`. The chained CMS MCP is `@umbraco-cms/mcp-dev@18`. The v17 line is
 generated from Umbraco 17's Swashbuckle spec (`/umbraco/swagger/forms-management/swagger.json`)
 and its `CLAUDE.md` lists what differs; Umbraco 17 work never merges into `main`/`dev`. The SDK
-packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.1.x`),
+packages aren't versioned per Umbraco major, so both lines stay on the same SDK version (`1.3.x`),
 which must also be the one the chained `@umbraco-cms/mcp-dev` depends on (see Hosted Worker).
 
 ### Supporting every Forms release on the major
@@ -60,12 +65,12 @@ release that has it (the Management API controllers and models of each `release-
 
 ## Gitflow
 
-- `dev` - integration branch, all feature branches merge here
-- `main` - release branch, only merged from `dev`
-- Feature branches: `feature/<name>`, `fix/<name>`, `chore/<name>`, `docs/<name>`
-- `v17/dev` / `v17/main` - a second, parallel branch pair with the same relationship as
-  `dev`/`main`, tracking the Umbraco 17 line instead of the current (Umbraco 18) line that
-  `dev`/`main` track. Feature branches: `v17/feature/<name>` (and `v17/fix/`, `v17/chore/`, …).
+- `v18/dev` - integration branch for this (Umbraco 18) line, all its feature branches merge here
+- `v18/main` - release branch for this line, only merged from `v18/dev`
+- Feature branches: `v18/feature/<name>`, `v18/fix/<name>`, `v18/chore/<name>`, `v18/docs/<name>`
+- `dev` / `main` - the same relationship, tracking the current (Umbraco 19) line. Umbraco 18 work
+  never merges into them, and releases on this line are never cut from `dev`.
+- `v17/dev` / `v17/main` - the same relationship again, tracking the Umbraco 17 line. Feature branches: `v17/feature/<name>` (and `v17/fix/`, `v17/chore/`, …).
   Releases on this line are cut from `v17/dev` into `v17/main`, never from `dev`.
 
 ## Release process
@@ -87,6 +92,8 @@ the Forms release tables in `api/relax-mid-line-fields.ts`.
 ```bash
 npm run build          # Build with tsup
 npm run compile        # Type-check only
+npm run lint           # ESLint (flat config in eslint.config.js); CI fails on any lint error
+npm run lint:fix       # Apply ESLint auto-fixes
 npm run generate       # Generate API client from OpenAPI spec (Orval)
 npm run inspect        # Run MCP inspector
 npm run test           # Unit tests only
@@ -96,7 +103,11 @@ npm run test:all       # Both unit and eval tests
 
 **Single test:** `npm test -- src/path/__tests__/file.test.ts` (the path is a regex matched against the full file path; `npm run test:one -- <path>` also works and adds `--forceExit`).
 
-**Always use npm scripts** (`npm run compile`, `npm test`, `npm run build`) — never run `node`, `npx tsc`, or `jest` directly.
+**Always use npm scripts** (`npm run compile`, `npm run lint`, `npm test`, `npm run build`) — never run `node`, `npx tsc`, or `jest` directly.
+
+**After changing any code, run `npm run compile` and `npm run lint` and fix all errors before committing or reporting the task done.** Both run in CI (Build & Lint job) and block the PR.
+
+CI (`.github/workflows/test.yml`) runs the Jest suite in **Integration i/n** legs, each on its own runner with its own SQL Server and Umbraco, using `--shard`. `scripts/ci/jest-shard-sequencer.mjs` splits the files by the durations in `scripts/ci/jest-shard-timings.json` (refresh with `node scripts/ci/update-jest-shard-timings.mjs <run-id>`). The required `Test Suite` check is a gate job that fails unless every other job passed. Locally `npm test` is unchanged.
 
 ## Source Structure
 
@@ -384,7 +395,7 @@ the demo site plus
 drop the Inspector's proxy settings on the OAuth callback and never reconnect.
 
 - `@umbraco-cms/mcp-dev` is a **devDependency**: only the Worker bundle uses it, and wrangler builds
-  that from a checkout. Keep its major on this line's Umbraco major (`^18` here, `^17` on `v17/dev`).
+  that from a checkout. Keep its major on this line's Umbraco major (`^18` here, `^19` on `dev`, `^17` on `v17/dev`).
 - It must share **one copy** of `@umbraco-cms/mcp-server-sdk` and `@umbraco-cms/mcp-hosted` with
   this package. The hosted library puts the signed-in user's token on its SDK client; a second,
   nested SDK copy under `mcp-dev` would send every CMS call without it. After bumping either,

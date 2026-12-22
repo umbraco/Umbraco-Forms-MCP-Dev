@@ -75,12 +75,12 @@ stages:
         artifact: 'npm-package'
 
 # Runs in parallel with the build and gates both release stages: a failed SBOM (e.g. a license policy
-# violation) must stop a publish. Runs on main, or on any branch when sbom_generate is set (a forced
+# violation) must stop a publish. Runs on v18/main, or on any branch when sbom_generate is set (a forced
 # run is also flagged isLatest in Dependency-Track).
 - stage: GenerateSBOM
   displayName: Generate SBOM
   dependsOn: []
-  condition: or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), eq('${{ parameters.sbom_generate }}', 'true'))
+  condition: or(eq(variables['Build.SourceBranch'], 'refs/heads/v18/main'), eq('${{ parameters.sbom_generate }}', 'true'))
   variables:
   - group: dependency-track
   jobs:
@@ -95,7 +95,7 @@ stages:
 
 - stage: Deploy_Prerelease
   displayName: Prerelease (MyGet)
-  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/v18/main'))
   dependsOn:
     - BuildAndTest
     - GenerateSBOM
@@ -127,15 +127,16 @@ stages:
             version=$(node -p "require('./package.json').version")
 
             # Determine release channel from the version suffix, and publish under
-            # the matching dist-tag so prereleases don't claim `latest`.
+            # the matching sts-18 dist-tag: this is the Umbraco 18 line, so it must
+            # never claim alpha/beta/rc/latest, which belong to main (Umbraco 19).
             if [[ "${version}" == *"alpha"* ]]; then
-              tag="alpha"
+              tag="sts-18-alpha"
             elif [[ "${version}" == *"beta"* ]]; then
-              tag="beta"
+              tag="sts-18-beta"
             elif [[ "${version}" == *"rc"* ]]; then
-              tag="rc"
+              tag="sts-18-rc"
             else
-              tag="latest"
+              tag="sts-18"
             fi
 
             echo "Publishing version ${version} to MyGet ($(myGetRegistry)) with tag ${tag}"
@@ -148,7 +149,7 @@ stages:
 
 - stage: Deploy_Npm
   displayName: Npm release
-  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/v18/main'))
   dependsOn:
     - BuildAndTest
     - GenerateSBOM
@@ -182,15 +183,17 @@ stages:
             tar -tf "${files[0]}" | grep package/package.json | head -1 | xargs tar -xf "${files[0]}" --strip-components=1
             version=$(node -p "require('./package.json').version")
 
-            # Determine release channel from version
+            # Determine release channel from version. This is the Umbraco 18 line,
+            # so publish under sts-18 dist-tags and never claim alpha/beta/rc/latest,
+            # which belong to main (Umbraco 19).
             if [[ "${version}" == *"alpha"* ]]; then
-              channel="alpha"
+              channel="sts-18-alpha"
             elif [[ "${version}" == *"beta"* ]]; then
-              channel="beta"
+              channel="sts-18-beta"
             elif [[ "${version}" == *"rc"* ]]; then
-              channel="rc"
+              channel="sts-18-rc"
             else
-              channel="latest"
+              channel="sts-18"
             fi
 
             echo "Publishing version ${version} with tag ${channel}"
@@ -207,7 +210,7 @@ stages:
 #
 # - stage: Deploy_MCP_Registry
 #   displayName: MCP Registry release
-#   condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+#   condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/v18/main'))
 #   dependsOn:
 #     - Deploy_Npm
 #   jobs:

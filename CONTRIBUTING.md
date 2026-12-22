@@ -13,11 +13,13 @@ Forms Delivery API (see [Forms Delivery API](#forms-delivery-api)).
 
 | Umbraco | Branches | Package version | npm dist-tags |
 |---------|----------|-----------------|---------------|
-| **18** | **`main` (releases), `dev` (integration)** | **18.x** | **`latest`, `beta`, …** |
+| 19 | `main` (releases), `dev` (integration) | 19.x | `latest`, `beta`, … |
+| **18** | **`v18/main` (releases), `v18/dev` (integration)** | **18.x** | **`sts-18`, `sts-18-beta`, …** |
 | 17 | `v17/main` (releases), `v17/dev` (integration) | 17.x | `lts-17`, `lts-17-beta`, … |
 
-Umbraco 17 work goes on `v17/dev` and never merges into `main`/`dev`. A fix both lines need lands
-on each separately. The v17 line's demo site uses its own database (`FormsMcpDbV17`): Umbraco only
+You're on the Umbraco 18 line. Feature branches come off `v18/dev` and never merge into
+`main`/`dev` (Umbraco 19) or `v17/*`. Umbraco 17 work goes on `v17/dev`. A fix several lines need
+lands on each separately. The v17 line's demo site uses its own database (`FormsMcpDbV17`): Umbraco only
 migrates forward, so never point a v18 site at it, or a v17 site at `FormsMcpDb`.
 
 ## Prerequisites
@@ -313,8 +315,8 @@ This also re-stamps `src/config/umbraco-target.generated.ts` from your connected
 
 ## CI
 
-- `.github/workflows/test.yml` spins up SQL Server + a real Umbraco instance and runs the integration suite per tool collection on every push/PR to `dev`/`main`.
-- `.github/workflows/release-tag.yml` tags `v<version>` and creates a GitHub Release whenever `package.json`'s version changes on `main`.
+- `.github/workflows/test.yml` spins up SQL Server + a real Umbraco instance and runs the integration suite per tool collection on every push/PR to `dev`/`main`/`v18/dev`/`v18/main`.
+- `.github/workflows/release-tag.yml` tags `v<version>` and creates a GitHub Release whenever `package.json`'s version changes on `v18/main`, never marked "latest" (that belongs to `main`).
 
 ## Deploying as a Hosted Worker
 

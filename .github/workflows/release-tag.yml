@@ -1,17 +1,19 @@
-# Tag + GitHub Release when the version on `main` changes.
+# Tag + GitHub Release when the version on `v18/main` (the Umbraco 18 line) changes.
 #
 # Idempotent: it computes v<version> from package.json and skips if that tag
 # already exists, so it only tags + releases when the version is actually
-# bumped (i.e. when a release branch merges to main).
+# bumped (i.e. when a release branch merges to v18/main).
 #
 # Prereleases (alpha/beta/rc suffixes) are flagged with --prerelease so they
-# don't show as the latest stable release.
+# don't show as the latest stable release. Releases from this line are never
+# marked latest either (--latest=false): that stays with main, the newest
+# Umbraco major.
 
 name: release-tag
 
 on:
   push:
-    branches: [main]
+    branches: [v18/main]
 
 permissions:
   contents: write        # push tags + create releases
@@ -52,4 +54,4 @@ jobs:
 
           git tag "$VERSION"
           git push origin "$VERSION"
-          gh release create "$VERSION" --title "$VERSION" --generate-notes $PRERELEASE
+          gh release create "$VERSION" --title "$VERSION" --generate-notes --latest=false $PRERELEASE

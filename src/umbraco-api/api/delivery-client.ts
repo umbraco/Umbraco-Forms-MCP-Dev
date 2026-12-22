@@ -47,7 +47,7 @@ export const deliveryInstance = async <T>(
   options?: RequestConfig
 ): Promise<HttpResponse<T> | T> => {
   const mergedConfig = { ...config, ...options };
-  const returnFullResponse = (mergedConfig as any).returnFullResponse === true;
+  const returnFullResponse = mergedConfig.returnFullResponse === true;
 
   const apiKey = await getApiKey();
   const headers: Record<string, string> = {
@@ -96,7 +96,7 @@ export const deliveryInstance = async <T>(
   }
 
   if (resp.status >= 400) {
-    const error: any = new Error(`Request failed with status code ${resp.status}`);
+    const error: Error & { response?: { status: number; data: T } } = new Error(`Request failed with status code ${resp.status}`);
     error.response = { status: resp.status, data };
     throw error;
   }
